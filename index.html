@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बचपना.इन (Bachpana.in) — 5 देसी मल्टीप्लेयर नॉस्टैल्जिया वेब गेम्स</title>
+  <meta name="description" content="बिना लॉगिन दोस्तों संग रूम कोड से खेलें राजा-मंत्री-चोर-सिपाही, नाम-जगह-जानवर-चीज़, यह किस्सा किसका है?, चिड़िया उड़ और हैंड क्रिकेट — मोबाइल व लैपटॉप दोनों पर लाइव!" />
+  <link rel="canonical" href="https://bachpana.in/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="बचपना.इन — 5 देसी बचपन वाले मल्टीप्लेयर गेम्स" />
+  <meta property="og:description" content="बिना लॉगिन, रूम कोड बनाओ और दोस्तों संग लाइव खेलो! राजा-मंत्री, नाम-जगह, किस्सा, चिड़िया उड़ और हैंड क्रिकेट।" />
+  <meta property="og:image" content="https://bachpana.in/assets/images/og-cover.jpg" />
+  <meta property="og:url" content="https://bachpana.in/" />
+  <meta name="theme-color" content="#1e4d8c" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body class="notebook-bg">
+  <div class="binder-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-wrap container">
+    <section class="hero-section anim-fade-up">
+      <div class="hero-tag" data-i18n="tagline">पुरानी यादें • नए दोस्त • बिना लॉगिन</div>
+      <h1 class="hero-title" data-i18n="heroTitle">एक रूम कोड, पाँच क्लासिक बचपन वाले खेल!</h1>
+      <p class="hero-sub" data-i18n="heroSub">बिना अकाउंट बनाए अपना निकनेम डालो, रूम बनाओ या व्हाट्सएप लिंक से जुड़ो — मोबाइल और लैपटॉप दोनों पर लाइव खेलो।</p>
+      <div id="home-setup-wrap" style="max-width:780px;margin:0 auto;text-align:left;"></div>
+
+      <div class="room-bar paper-card">
+        <div>
+          <label for="home-room-code" style="font-weight:800;display:block;margin-bottom:6px;" data-i18n="roomCodeLabel">रूम कोड:</label>
+          <div class="input-group">
+            <input id="home-room-code" class="text-input code-input" maxlength="8" data-i18n-ph="roomCodePh" placeholder="रूम कोड" />
+            <button type="button" id="home-join-btn" class="btn btn-yellow" data-i18n="joinRoom">जुड़ें</button>
+          </div>
+        </div>
+        <div>
+          <label for="home-game-select" style="font-weight:800;display:block;margin-bottom:6px;" data-i18n="how1Title">1. गेम चुनें</label>
+          <div class="input-group">
+            <select id="home-game-select" class="select-input"></select>
+            <button type="button" id="home-quick-create" class="btn btn-primary" data-i18n="createRoom">नया रूम बनाएँ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="All 5 Nostalgia Games">
+      <div id="home-games-grid" class="games-grid"></div>
+    </section>
+
+    <section class="info-section">
+      <div class="paper-card">
+        <h3 style="margin:0 0 6px;font-family:var(--font-display);color:var(--blue-ink);" data-i18n="how1Title">1. गेम चुनें</h3>
+        <p style="margin:0;color:var(--ink-muted);" data-i18n="how1Text">ऊपर किसी भी कार्ड पर टैप करके उसका लाइव पेज खोलें।</p>
+      </div>
+      <div class="paper-card">
+        <h3 style="margin:0 0 6px;font-family:var(--font-display);color:var(--blue-ink);" data-i18n="how2Title">2. कोड भेजें</h3>
+        <p style="margin:0;color:var(--ink-muted);" data-i18n="how2Text">बिन लॉगिन निकनेम लिखकर रूम कोड या WhatsApp लिंक दोस्तों को भेजें।</p>
+      </div>
+      <div class="paper-card">
+        <h3 style="margin:0 0 6px;font-family:var(--font-display);color:var(--blue-ink);" data-i18n="how3Title">3. लाइव धमाल</h3>
+        <p style="margin:0;color:var(--ink-muted);" data-i18n="how3Text">मोबाइल हो या लैपटॉप — सबकी स्क्रीन रियलटाइम में सिंक होगी!</p>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer container">
+    <div class="footer-links">
+      <a href="/pages/about.html" data-i18n="about">हमारे बारे में</a>
+      <a href="/pages/privacy.html" data-i18n="privacy">गोपनीयता नीति</a>
+      <a href="/pages/contact.html" data-i18n="contact">संपर्क करें</a>
+    </div>
+    <p data-i18n="footerNote" style="margin:0;">बचपना.इन — दोस्तों और परिवार के साथ पुरानी यादें ताज़ा करने के लिए बनाया गया।</p>
+  </footer>
+
+
+  <script src="/js/config.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/device.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
