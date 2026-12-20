@@ -90,12 +90,15 @@
         <span>${esc(i18n.pick(r))}</span>
       </button>
     `).join('');
-    bar.querySelectorAll('.react-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        window.BACHPANA_AUDIO.react();
-        window.BACHPANA_ROOM.sendReaction(btn.getAttribute('data-react'));
-      });
-    });
+   bar.querySelectorAll('.react-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const now = Date.now();
+    if (now - (window.__bpLastReactAt || 0) < 1500) return;
+    window.__bpLastReactAt = now;
+    window.BACHPANA_AUDIO.react();
+    window.BACHPANA_ROOM.sendReaction(btn.getAttribute('data-react'));
+  });
+});
   }
 
   function showReactionBar(show) {
