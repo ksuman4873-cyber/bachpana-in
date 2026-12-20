@@ -1,0 +1,119 @@
+:root {
+  --paper: #fffdf5;
+  --paper-alt: #fcf7e8;
+  --ink: #1b2845;
+  --ink-muted: #4a5a78;
+  --blue-ink: #1e4d8c;
+  --blue-line: #cfe0f5;
+  --red-margin: #ea7878;
+  --accent-yellow: #fde047;
+  --accent-amber: #f59e0b;
+  --accent-green: #16a34a;
+  --accent-red: #dc2626;
+  --accent-pink: #db2777;
+  --card-bg: #ffffff;
+  --border-ink: #1e3a5f;
+  --shadow-ink: 4px 4px 0px #1e3a5f;
+  --shadow-ink-sm: 2px 2px 0px #1e3a5f;
+  --shadow-ink-lg: 6px 6px 0px #1e3a5f;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --font-display: 'Baloo 2', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-body: 'Noto Sans Devanagari', 'Baloo 2', system-ui, -apple-system, sans-serif;
+  --header-h: 64px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background-color: var(--paper);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom */
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--blue-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 28px;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-center { text-align: center; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 8px; }
+.gap-2 { gap: 14px; }
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

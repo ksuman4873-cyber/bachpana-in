@@ -1,0 +1,147 @@
+.rm-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .rm-stage {
+    grid-template-columns: 1fr 1.15fr;
+  }
+}
+
+/* 3D Paper Chit Flip Animation */
+.chit-scene {
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  margin: 14px 0;
+}
+
+.chit-card {
+  width: 240px;
+  height: 290px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(.22,1,.36,1);
+  cursor: pointer;
+}
+
+.chit-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.chit-card.shuffling {
+  animation: chitShuffle 0.85s ease;
+}
+
+@keyframes chitShuffle {
+  0% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-10deg) translateX(-18px) scale(0.96); }
+  45% { transform: rotate(9deg) translateX(18px) scale(1.03); }
+  70% { transform: rotate(-6deg) translateX(-10px); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.chit-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 3px solid var(--border-ink);
+  border-radius: 18px;
+  box-shadow: var(--shadow-ink-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.chit-front {
+  background: repeating-linear-gradient(
+    -45deg,
+    #fef3c7,
+    #fef3c7 14px,
+    #fde68a 14px,
+    #fde68a 28px
+  );
+}
+
+.chit-front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62px;
+  background: #f59e0b;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  opacity: 0.85;
+  border-radius: 14px 14px 0 0;
+}
+
+.chit-back {
+  transform: rotateY(180deg);
+  background: #fff;
+}
+
+.role-raja { background: linear-gradient(160deg, #fef9c3, #fde047); }
+.role-mantri { background: linear-gradient(160deg, #eff6ff, #bfdbfe); }
+.role-wazir { background: linear-gradient(160deg, #f3e8ff, #d8b4fe); }
+.role-sipahi { background: linear-gradient(160deg, #ecfdf5, #a7f3d0); }
+.role-kotwal { background: linear-gradient(160deg, #ffedd5, #fdba74); }
+.role-chor { background: linear-gradient(160deg, #fee2e2, #fca5a5); }
+
+.role-emoji { font-size: 3.8rem; margin-bottom: 8px; }
+.role-title { font-family: var(--font-display); font-size: 2rem; font-weight: 800; margin: 0; }
+.role-pts { font-weight: 800; font-size: 1.15rem; margin-top: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.7); border: 2px solid var(--border-ink); }
+
+.suspect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.suspect-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border: 2.5px solid var(--border-ink);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-ink-sm);
+  font-weight: 700;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.suspect-btn:hover:not(:disabled) {
+  background: #fef08a;
+  transform: translateY(-3px);
+}
+
+.task-card {
+  background: #fdf2f8;
+  border: 2.5px dashed #be185d;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.round-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.revealed-slip {
+  border: 2px solid var(--border-ink);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  animation: gentlePop 0.35s ease both;
+}

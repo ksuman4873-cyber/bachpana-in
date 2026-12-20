@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+  <rect width="360" height="210" rx="14" fill="#eef6ff"/>
+  <path d="M0 42h360M0 84h360M0 126h360M0 168h360" stroke="#c7dcf6" stroke-width="1.5"/>
+  <line x1="34" y1="0" x2="34" y2="210" stroke="#ef8e8e" stroke-width="2"/>
+  <!-- Notebook grid columns -->
+  <rect x="54" y="28" width="218" height="150" rx="8" fill="#ffffff" stroke="#1e4d8c" stroke-width="3"/>
+  <line x1="108" y1="28" x2="108" y2="178" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="162" y1="28" x2="162" y2="178" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="216" y1="28" x2="216" y2="178" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="54" y1="62" x2="272" y2="62" stroke="#1e4d8c" stroke-width="2.5"/>
+  <line x1="54" y1="100" x2="272" y2="100" stroke="#bfdbfe" stroke-width="2"/>
+  <line x1="54" y1="138" x2="272" y2="138" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="64" y="40" width="34" height="10" rx="4" fill="#1e4d8c"/>
+  <rect x="118" y="40" width="34" height="10" rx="4" fill="#dc2626"/>
+  <rect x="172" y="40" width="34" height="10" rx="4" fill="#15803d"/>
+  <rect x="226" y="40" width="34" height="10" rx="4" fill="#d97706"/>
+  <rect x="64" y="76" width="30" height="8" rx="4" fill="#93c5fd"/>
+  <rect x="118" y="76" width="36" height="8" rx="4" fill="#fca5a5"/>
+  <rect x="172" y="76" width="28" height="8" rx="4" fill="#86efac"/>
+  <rect x="226" y="76" width="34" height="8" rx="4" fill="#fcd34d"/>
+  <rect x="64" y="114" width="36" height="8" rx="4" fill="#bfdbfe"/>
+  <rect x="118" y="114" width="26" height="8" rx="4" fill="#fecaca"/>
+  <rect x="172" y="114" width="36" height="8" rx="4" fill="#bbf7d0"/>
+  <!-- Letter badge + pencil -->
+  <circle cx="304" cy="70" r="30" fill="#fde047" stroke="#92400e" stroke-width="3.5"/>
+  <text x="304" y="81" text-anchor="middle" font-family="'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif" font-weight="900" font-size="32" fill="#7c2d12">क</text>
+  <g transform="translate(274 150) rotate(-32)">
+    <rect width="70" height="16" rx="3" fill="#fb923c" stroke="#7c2d12" stroke-width="2.5"/>
+    <polygon points="70,0 86,8 70,16" fill="#fde68a" stroke="#7c2d12" stroke-width="2"/>
+    <polygon points="81,5.5 86,8 81,10.5" fill="#1f2937"/>
+    <rect x="-10" y="0" width="12" height="16" rx="2" fill="#f472b6" stroke="#7c2d12" stroke-width="2"/>
+  </g>
+</svg>

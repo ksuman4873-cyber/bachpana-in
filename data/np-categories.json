@@ -1,0 +1,187 @@
+{
+  "packs": {
+    "classic": {
+      "label": {
+        "hi": "क्लासिक कॉपी पैक",
+        "hl": "Classic Copy Pack"
+      },
+      "categories": [
+        {
+          "key": "name",
+          "hi": "नाम (Name)",
+          "hl": "Naam (Name)",
+          "placeholder": {
+            "hi": "कोई व्यक्ति का नाम",
+            "hl": "Kisi insaan ka naam"
+          }
+        },
+        {
+          "key": "place",
+          "hi": "जगह (Place)",
+          "hl": "Jagah (Place)",
+          "placeholder": {
+            "hi": "शहर, राज्य या देश",
+            "hl": "Shehar, rajya ya desh"
+          }
+        },
+        {
+          "key": "animal",
+          "hi": "जानवर (Animal)",
+          "hl": "Janwar (Animal)",
+          "placeholder": {
+            "hi": "पशु या पक्षी",
+            "hl": "Pashu ya pakshi"
+          }
+        },
+        {
+          "key": "thing",
+          "hi": "चीज़ (Thing)",
+          "hl": "Cheez (Thing)",
+          "placeholder": {
+            "hi": "कोई वस्तु",
+            "hl": "Koi vastu"
+          }
+        }
+      ]
+    },
+    "desi": {
+      "label": {
+        "hi": "देसी नॉस्टैल्जिया पैक",
+        "hl": "Desi Nostalgia Pack"
+      },
+      "categories": [
+        {
+          "key": "cartoon",
+          "hi": "कार्टून / शो",
+          "hl": "Cartoon / Show",
+          "placeholder": {
+            "hi": "बचपन का शो या किरदार",
+            "hl": "Bachpan ka show ya kirdar"
+          }
+        },
+        {
+          "key": "movie",
+          "hi": "पुरानी फ़िल्म",
+          "hl": "Purani Film",
+          "placeholder": {
+            "hi": "बॉलीवुड / देसी मूवी",
+            "hl": "Bollywood / desi movie"
+          }
+        },
+        {
+          "key": "food",
+          "hi": "स्ट्रीट फ़ूड / खाना",
+          "hl": "Street Food / Khana",
+          "placeholder": {
+            "hi": "पसंदीदा डिश",
+            "hl": "Pasandida dish"
+          }
+        },
+        {
+          "key": "excuse",
+          "hi": "स्कूल / घर बहाना",
+          "hl": "School / Ghar Bahana",
+          "placeholder": {
+            "hi": "उस अक्षर से बहाना",
+            "hl": "Us akshar se bahana"
+          }
+        }
+      ]
+    },
+    "mixed": {
+      "label": {
+        "hi": "मिक्स धमाल पैक",
+        "hl": "Mix Dhamaal Pack"
+      },
+      "categories": [
+        {
+          "key": "name",
+          "hi": "नाम",
+          "hl": "Naam",
+          "placeholder": {
+            "hi": "व्यक्ति का नाम",
+            "hl": "Vyakti ka naam"
+          }
+        },
+        {
+          "key": "place",
+          "hi": "जगह",
+          "hl": "Jagah",
+          "placeholder": {
+            "hi": "शहर या जगह",
+            "hl": "Shehar ya jagah"
+          }
+        },
+        {
+          "key": "animal",
+          "hi": "जानवर",
+          "hl": "Janwar",
+          "placeholder": {
+            "hi": "जानवर / पक्षी",
+            "hl": "Janwar / pakshi"
+          }
+        },
+        {
+          "key": "thing",
+          "hi": "चीज़",
+          "hl": "Cheez",
+          "placeholder": {
+            "hi": "कोई वस्तु",
+            "hl": "Koi vastu"
+          }
+        },
+        {
+          "key": "food",
+          "hi": "खाना / फ़ूड",
+          "hl": "Khana / Food",
+          "placeholder": {
+            "hi": "कोई खाने की चीज़",
+            "hl": "Koi khane ki cheez"
+          }
+        }
+      ]
+    }
+  },
+  "letters": {
+    "hi": [
+      "क",
+      "ख",
+      "ग",
+      "च",
+      "ज",
+      "ट",
+      "त",
+      "द",
+      "ध",
+      "न",
+      "प",
+      "ब",
+      "भ",
+      "म",
+      "र",
+      "ल",
+      "व",
+      "श",
+      "स",
+      "ह"
+    ],
+    "en": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "H",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "P",
+      "R",
+      "S",
+      "T",
+      "V"
+    ]
+  }
+}

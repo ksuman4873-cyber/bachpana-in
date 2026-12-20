@@ -1,0 +1,674 @@
+{
+  "categories": {
+    "all": {
+      "hi": "सभी किस्से",
+      "hl": "Sabhi Kisse"
+    },
+    "school": {
+      "hi": "स्कूल के दिन",
+      "hl": "School ke Din"
+    },
+    "friends": {
+      "hi": "दोस्तों की शरारत",
+      "hl": "Doston ki Shararat"
+    },
+    "family": {
+      "hi": "परिवार और घर",
+      "hl": "Parivar aur Ghar"
+    },
+    "mohalla": {
+      "hi": "मोहल्ला और बचपन",
+      "hl": "Mohalla aur Bachpan"
+    }
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "cat": "school",
+      "hi": "स्कूल में होमवर्क न करने का तुम्हारा सबसे अजीब बहाना क्या था?",
+      "hl": "School mein homework na karne ka tumhara sabse ajeeb bahana kya tha?"
+    },
+    {
+      "id": "q002",
+      "cat": "school",
+      "hi": "क्लास में पीछे बैठकर (लास्ट बेंच पर) की गई सबसे बड़ी शरारत कौन-सी थी?",
+      "hl": "Class mein piche baithkar (last bench par) ki gayi sabse badi shararat kaun-si thi?"
+    },
+    {
+      "id": "q003",
+      "cat": "school",
+      "hi": "किस सब्जेक्ट की कॉपी सबसे ज़्यादा साफ़ और किसकी सबसे गंदी रहती थी?",
+      "hl": "Kis subject ki copy sabse zyada saaf aur kiski sabse gandi rehti thi?"
+    },
+    {
+      "id": "q004",
+      "cat": "school",
+      "hi": "लंच पीरियड से पहले ही किसका टिफ़िन आधा ख़त्म हो जाया करता था?",
+      "hl": "Lunch period se pehle hi kiska tiffin aadha khatam ho jaya karta tha?"
+    },
+    {
+      "id": "q005",
+      "cat": "school",
+      "hi": "क्लास में टीचर के बोर्ड की तरफ़ मुड़ते ही तुम्हारा पहला काम क्या होता था?",
+      "hl": "Class mein teacher ke board ki taraf mudte hi tumhara pehla kaam kya hota tha?"
+    },
+    {
+      "id": "q006",
+      "cat": "school",
+      "hi": "एग्ज़ाम हॉल में जब कोई सवाल नहीं आता था, तो कॉपी में क्या लिख आते थे?",
+      "hl": "Exam hall mein jab koi sawal nahi aata tha, to copy mein kya likh aate the?"
+    },
+    {
+      "id": "q007",
+      "cat": "school",
+      "hi": "स्कूल असेंबली में बेहोश होने या बचने के लिए कौन-सा नाटक किया था?",
+      "hl": "School assembly mein behosh hone ya bachne ke liye kaun-sa natak kiya tha?"
+    },
+    {
+      "id": "q008",
+      "cat": "school",
+      "hi": "स्कूल की कैंटीन से सबसे ज़्यादा क्या ख़रीदते थे और उधार किस पर था?",
+      "hl": "School ki canteen se sabse zyada kya kharidte the aur udhaar kis par tha?"
+    },
+    {
+      "id": "q009",
+      "cat": "school",
+      "hi": "क्लास मॉनिटर बनने पर सबसे पहले किसका नाम बोर्ड पर लिखा था?",
+      "hl": "Class monitor banne par sabse pehle kiska naam board par likha tha?"
+    },
+    {
+      "id": "q010",
+      "cat": "school",
+      "hi": "टीचर की दी हुई सबसे मज़ेदार सज़ा (पनिशमेंट) कौन-सी याद है?",
+      "hl": "Teacher ki di hui sabse mazedaar saza (punishment) kaun-si yaad hai?"
+    },
+    {
+      "id": "q011",
+      "cat": "school",
+      "hi": "बारिश होने पर स्कूल न जाने के लिए सुबह क्या प्लान बनाते थे?",
+      "hl": "Baarish hone par school na jaane ke liye subah kya plan banate the?"
+    },
+    {
+      "id": "q012",
+      "cat": "school",
+      "hi": "स्कूल के आख़िरी दिन (फेयरवेल/रिज़ल्ट) की सबसे यादगार घटना क्या थी?",
+      "hl": "School ke aakhiri din (farewell/result) ki sabse yaadgaar ghatna kya thi?"
+    },
+    {
+      "id": "q013",
+      "cat": "school",
+      "hi": "कौन-सी पेन या पेंसिल के लिए क्लास में सबसे ज़्यादा झगड़ा हुआ था?",
+      "hl": "Kaun-si pen ya pencil ke liye class mein sabse zyada jhagda hua tha?"
+    },
+    {
+      "id": "q014",
+      "cat": "school",
+      "hi": "क्लास में नींद आने पर जागते रहने का तुम्हारा जुगाड़ क्या था?",
+      "hl": "Class mein neend aane par jaagte rehne ka tumhara jugaad kya tha?"
+    },
+    {
+      "id": "q015",
+      "cat": "school",
+      "hi": "कॉपी के आख़िरी पन्ने पर हमेशा क्या ड्रा या लिखा करते थे?",
+      "hl": "Copy ke aakhiri panne par hamesha kya draw ya likha karte the?"
+    },
+    {
+      "id": "q016",
+      "cat": "school",
+      "hi": "स्कूल बस या ऑटो में बैठने वाली सीट के लिए क्या-क्या किया है?",
+      "hl": "School bus ya auto mein baithne wali seat ke liye kya-kya kiya hai?"
+    },
+    {
+      "id": "q017",
+      "cat": "school",
+      "hi": "पेरेंट्स-टीचर मीटिंग (PTM) वाले दिन सुबह दिल की धड़कन कैसी होती थी?",
+      "hl": "Parents-Teacher Meeting (PTM) wale din subah dil ki dhadkan kaisi hoti thi?"
+    },
+    {
+      "id": "q018",
+      "cat": "school",
+      "hi": "किस टीचर की नक़ल (मिमिक्री) पूरा ग्रुप सबसे बढ़िया करता था?",
+      "hl": "Kis teacher ki nakal (mimicry) poora group sabse badhiya karta tha?"
+    },
+    {
+      "id": "q019",
+      "cat": "school",
+      "hi": "गर्मी की छुट्टी का होमवर्क असल में किस तारीख़ को शुरू करते थे?",
+      "hl": "Garmi ki chhutti ka homework asal mein kis tareekh ko shuru karte the?"
+    },
+    {
+      "id": "q020",
+      "cat": "school",
+      "hi": "पीटी/गेम्स पीरियड में किसी दूसरे टीचर के आ जाने पर मन में क्या आता था?",
+      "hl": "PT/Games period mein kisi dusre teacher ke aa jaane par man mein kya aata tha?"
+    },
+    {
+      "id": "q021",
+      "cat": "school",
+      "hi": "स्कूल की किस बात का आज भी पछतावा या बहुत ज़्यादा हँसी आती है?",
+      "hl": "School ki kis baat ka aaj bhi pachtawa ya bahut zyada hansi aati hai?"
+    },
+    {
+      "id": "q022",
+      "cat": "school",
+      "hi": "क्लास में पास की गई कोई सीक्रेट पर्ची जब पकड़ी गई, तो क्या हुआ था?",
+      "hl": "Class mein pass ki gayi koi secret parchi jab pakdi gayi, to kya hua tha?"
+    },
+    {
+      "id": "q023",
+      "cat": "school",
+      "hi": "स्कूल का वो कौन-सा नियम था जिसे तोड़ने में सबसे ज़्यादा मज़ा आता था?",
+      "hl": "School ka wo kaun-sa niyam tha jise todne mein sabse zyada maza aata tha?"
+    },
+    {
+      "id": "q024",
+      "cat": "school",
+      "hi": "परीक्षा से एक रात पहले की गई सबसे ख़तरनाक 'एक-रात तैयारी' कैसी थी?",
+      "hl": "Pariksha se ek raat pehle ki gayi sabse khatarnak 'one-night padhai' kaisi thi?"
+    },
+    {
+      "id": "q025",
+      "cat": "school",
+      "hi": "बचपन में किस रोल के लिए स्कूल नाटक में लाइन में लगते थे?",
+      "hl": "Bachpan mein kis role ke liye school natak mein line mein lagte the?"
+    },
+    {
+      "id": "q026",
+      "cat": "school",
+      "hi": "अपना पहला क्रश स्कूल में किस क्लास में हुआ था — एक छोटा हिंट दो!",
+      "hl": "Apna pehla crush school mein kis class mein hua tha — ek chhota hint do!"
+    },
+    {
+      "id": "q027",
+      "cat": "school",
+      "hi": "वो एक बात जो स्कूल बैग में हमेशा गैर-ज़रूरी होने पर भी रहती थी?",
+      "hl": "Wo ek baat jo school bag mein hamesha gair-zaroori hone par bhi rehti thi?"
+    },
+    {
+      "id": "q028",
+      "cat": "friends",
+      "hi": "दोस्तों के साथ की गई सबसे फ़िज़ूल या मज़ेदार शर्त कौन-सी थी?",
+      "hl": "Doston ke saath ki gayi sabse fizool ya mazedaar shart kaun-si thi?"
+    },
+    {
+      "id": "q029",
+      "cat": "friends",
+      "hi": "ग्रुप का वो एक काम जो सबने मना किया था, फिर भी तुमने कर दिखाया?",
+      "hl": "Group ka wo ek kaam jo sabne mana kiya tha, phir bhi tumne kar dikhaya?"
+    },
+    {
+      "id": "q030",
+      "cat": "friends",
+      "hi": "दोस्त से ली हुई कौन-सी चीज़ आज तक वापस नहीं की?",
+      "hl": "Dost se li hui kaun-si cheez aaj tak wapas nahi ki?"
+    },
+    {
+      "id": "q031",
+      "cat": "friends",
+      "hi": "बचपन में दोस्तों के साथ किस अफ़वाह पर सच में यक़ीन कर लिया था?",
+      "hl": "Bachpan mein doston ke saath kis afwah par sach mein yakeen kar liya tha?"
+    },
+    {
+      "id": "q032",
+      "cat": "friends",
+      "hi": "किसी दोस्त के घर जाकर सबसे ज़्यादा किस चीज़ का इंतज़ार रहता था?",
+      "hl": "Kisi dost ke ghar jakar sabse zyada kis cheez ka intezaar rehta tha?"
+    },
+    {
+      "id": "q033",
+      "cat": "friends",
+      "hi": "तुम्हारे बचपन का सबसे अजीब निकनेम (प्यारा नाम) क्या था?",
+      "hl": "Tumhare bachpan ka sabse ajeeb nickname kya tha?"
+    },
+    {
+      "id": "q034",
+      "cat": "friends",
+      "hi": "दोस्तों के बीच साइकिल/बाइक चलाने का सबसे बड़ा स्टंट जो उल्टा पड़ गया?",
+      "hl": "Doston ke beech cycle/bike chalane ka sabse bada stunt jo ulta pad gaya?"
+    },
+    {
+      "id": "q035",
+      "cat": "friends",
+      "hi": "वो कौन-सी फ़िल्म या कार्टून था जिसकी नक़ल करते हुए घंटों खेलते थे?",
+      "hl": "Wo kaun-si film ya cartoon tha jiski nakal karte hue ghanton khelte the?"
+    },
+    {
+      "id": "q036",
+      "cat": "friends",
+      "hi": "किस खेल में बेईमानी करते वक़्त तुम सबसे ज़्यादा पकड़े जाते थे?",
+      "hl": "Kis khel mein beimaani karte waqt tum sabse zyada pakde jaate the?"
+    },
+    {
+      "id": "q037",
+      "cat": "friends",
+      "hi": "बर्थडे पार्टी में सबसे ज़्यादा किस चीज़ पर नज़र रहती थी?",
+      "hl": "Birthday party mein sabse zyada kis cheez par nazar rehti thi?"
+    },
+    {
+      "id": "q038",
+      "cat": "friends",
+      "hi": "किसी दोस्त को बचाने के लिए बोला गया सबसे यादगार झूठ क्या था?",
+      "hl": "Kisi dost ko bachane ke liye bola gaya sabse yaadgaar jhooth kya tha?"
+    },
+    {
+      "id": "q039",
+      "cat": "friends",
+      "hi": "हँसते-हँसते सबसे ग़लत वक़्त पर कब हँसी छूट गई थी?",
+      "hl": "Hanste-hanste sabse galat waqt par kab hansi chhoot gayi thi?"
+    },
+    {
+      "id": "q040",
+      "cat": "friends",
+      "hi": "गुपचुप/चाट खाने की वो कौन-सी रेस या कॉम्पिटिशन याद है?",
+      "hl": "Gupchup/chaat khane ki wo kaun-si race ya competition yaad hai?"
+    },
+    {
+      "id": "q041",
+      "cat": "friends",
+      "hi": "दोस्तों के साथ पहली बार घर से दूर बिना ज़्यादा पैसों के कहाँ गए थे?",
+      "hl": "Doston ke saath pehli baar ghar se door bina zyada paison ke kahan gaye the?"
+    },
+    {
+      "id": "q042",
+      "cat": "friends",
+      "hi": "चोर-पुलिस या लुका-छिपी में छुपने की तुम्हारी सबसे कमाल की जगह क्या थी?",
+      "hl": "Chor-police ya luka-chhipi mein chhupne ki tumhari sabse kamaal ki jagah kya thi?"
+    },
+    {
+      "id": "q043",
+      "cat": "friends",
+      "hi": "बचपन में दोस्त के साथ हुई कौन-सी छोटी लड़ाई अगले ही दिन दोस्ती बन गई?",
+      "hl": "Bachpan mein dost ke saath hui kaun-si chhoti ladai agle hi din dosti ban gayi?"
+    },
+    {
+      "id": "q044",
+      "cat": "friends",
+      "hi": "ट्रिप या पिकनिक पर किस दोस्त को हमेशा सबसे ज़्यादा भूख लगती थी?",
+      "hl": "Trip ya picnic par kis dost ko hamesha sabse zyada bhookh lagti thi?"
+    },
+    {
+      "id": "q045",
+      "cat": "friends",
+      "hi": "पार्टी या शादी में बिना बुलाए या अजनबी की तरह किसने सबसे ज़्यादा मज़ा लिया?",
+      "hl": "Party ya shaadi mein bina bulaye ya ajnabi ki tarah kisne sabse zyada maza liya?"
+    },
+    {
+      "id": "q046",
+      "cat": "friends",
+      "hi": "अंत्याक्षरी या लूडो में तुम किस बात पर चिढ़ जाते हो?",
+      "hl": "Antakshari ya Ludo mein tum kis baat par chidh jaate ho?"
+    },
+    {
+      "id": "q047",
+      "cat": "friends",
+      "hi": "वो कौन-सा डायलॉग है जिसे सुनते ही तुम्हारा पूरा ग्रुप हँसने लगता है?",
+      "hl": "Wo kaun-sa dialogue hai jise sunte hi tumhara poora group hansne lagta hai?"
+    },
+    {
+      "id": "q048",
+      "cat": "friends",
+      "hi": "दोस्ती का सबसे मज़ेदार 'कसम' वाला नियम क्या था (जैसे कुट्टी-बट्टी)?",
+      "hl": "Dosti ka sabse mazedaar 'kasam' wala niyam kya tha (jaise kutti-batti)?"
+    },
+    {
+      "id": "q049",
+      "cat": "friends",
+      "hi": "पॉकेट मनी जमा करके दोस्तों के साथ पहली बड़ी चीज़ क्या ख़रीदी थी?",
+      "hl": "Pocket money jama karke doston ke saath pehli badi cheez kya kharidi thi?"
+    },
+    {
+      "id": "q050",
+      "cat": "friends",
+      "hi": "कौन-सा गेम तुमने सबसे ज़्यादा बार लगातार हारकर भी छोड़ा नहीं?",
+      "hl": "Kaun-sa game tumne sabse zyada baar lagataar haarkar bhi chhoda nahi?"
+    },
+    {
+      "id": "q051",
+      "cat": "friends",
+      "hi": "किसी दोस्त से पहली मुलाकात का सबसे अजीब किस्सा क्या है?",
+      "hl": "Kisi dost se pehli mulaqaat ka sabse ajeeb kissa kya hai?"
+    },
+    {
+      "id": "q052",
+      "cat": "friends",
+      "hi": "क्रिकेट खेलते वक़्त 'आख़िरी ओवर' या 'बॉल मेरी है' वाला सबसे बड़ा ड्रामा?",
+      "hl": "Cricket khelte waqt 'aakhiri over' ya 'ball meri hai' wala sabse bada drama?"
+    },
+    {
+      "id": "q053",
+      "cat": "friends",
+      "hi": "आधी रात को फोन पर दोस्तों के साथ सबसे अजीब टॉपिक क्या डिस्कस हुआ?",
+      "hl": "Aadhi raat ko phone par doston ke saath sabse ajeeb topic kya discuss hua?"
+    },
+    {
+      "id": "q054",
+      "cat": "friends",
+      "hi": "वो कौन-सा गाना है जो बजते ही पुराने दोस्तों की याद आ जाती है?",
+      "hl": "Wo kaun-sa gaana hai jo bajte hi purane doston ki yaad aa jaati hai?"
+    },
+    {
+      "id": "q055",
+      "cat": "family",
+      "hi": "मम्मी की कौन-सी उड़ती हुई चीज़ (चप्पल या डंडा) से सबसे ज़्यादा डर था?",
+      "hl": "Mummy ki kaun-si udti hui cheez (chappal ya danda) se sabse zyada dar tha?"
+    },
+    {
+      "id": "q056",
+      "cat": "family",
+      "hi": "घर में छिपाकर कोई चीज़ खाते हुए सबसे मज़ेदार बार कब पकड़े गए?",
+      "hl": "Ghar mein chhipakar koi cheez khate hue sabse mazedaar baar kab pakde gaye?"
+    },
+    {
+      "id": "q057",
+      "cat": "family",
+      "hi": "मेहमानों के आने पर दिया गया वो कौन-सा डायलॉग आज भी याद है?",
+      "hl": "Mehmanon ke aane par diya gaya wo kaun-sa dialogue aaj bhi yaad hai?"
+    },
+    {
+      "id": "q058",
+      "cat": "family",
+      "hi": "रिश्तेदारों के दिए लिफ़ाफ़े (पैसे) अंत में किसके पास सुरक्षित जाते थे?",
+      "hl": "Rishtedaron ke diye lifafe (paise) ant mein kiske paas surakshit jaate the?"
+    },
+    {
+      "id": "q059",
+      "cat": "family",
+      "hi": "पापा के सोने के बाद टीवी रिमोट पर कब्ज़ा करने का तुम्हारा मिशन कैसा होता था?",
+      "hl": "Papa ke sone ke baad TV remote par kabza karne ka tumhara mission kaisa hota tha?"
+    },
+    {
+      "id": "q060",
+      "cat": "family",
+      "hi": "भाई-बहन के साथ रिमोट या आख़िरी टुकड़े पर हुई सबसे बड़ी जंग कौन-सी थी?",
+      "hl": "Bhai-behan ke saath remote ya aakhiri tukde par hui sabse badi jang kaun-si thi?"
+    },
+    {
+      "id": "q061",
+      "cat": "family",
+      "hi": "मम्मी के साथ बाज़ार जाकर सबसे अजीब चीज़ के लिए ज़िद कब की थी?",
+      "hl": "Mummy ke saath bazaar jakar sabse ajeeb cheez ke liye zid kab ki thi?"
+    },
+    {
+      "id": "q062",
+      "cat": "family",
+      "hi": "घर में टूटने वाला वो कौन-सा बर्तन/खिलौना था जिसका इल्ज़ाम दूसरे पर डाला?",
+      "hl": "Ghar mein tootne wala wo kaun-sa bartan/khilona tha jiska ilzaam dusre par daala?"
+    },
+    {
+      "id": "q063",
+      "cat": "family",
+      "hi": "बचपन में किस सब्ज़ी को देखकर बुख़ार आ जाता था?",
+      "hl": "Bachpan mein kis sabzi ko dekhkar bukhaar aa jaata tha?"
+    },
+    {
+      "id": "q064",
+      "cat": "family",
+      "hi": "पापा से पहली बार बड़ी डाँट किस कारनामे पर पड़ी थी?",
+      "hl": "Papa se pehli baar badi daant kis kaarname par padi thi?"
+    },
+    {
+      "id": "q065",
+      "cat": "family",
+      "hi": "बिजली कटने (पावर कट) के बाद छत या आँगन में सबसे ज़्यादा क्या करते थे?",
+      "hl": "Bijli katne (power cut) ke baad chhat ya aangan mein sabse zyada kya karte the?"
+    },
+    {
+      "id": "q066",
+      "cat": "family",
+      "hi": "दादी-नानी के घर की सबसे पसंदीदा याद या डिश कौन-सी थी?",
+      "hl": "Dadi-nani ke ghar ki sabse pasandida yaad ya dish kaun-si thi?"
+    },
+    {
+      "id": "q067",
+      "cat": "family",
+      "hi": "फ़ैमिली शादी में तुम्हारी सबसे मज़ेदार या शर्मिंदगी वाली हरकत कौन-सी थी?",
+      "hl": "Family shaadi mein tumhari sabse mazedaar ya sharmindagi wali harkat kaun-si thi?"
+    },
+    {
+      "id": "q068",
+      "cat": "family",
+      "hi": "मम्मी की वो एक धमकी जो सच कभी नहीं हुई पर डर हमेशा लगा?",
+      "hl": "Mummy ki wo ek dhamki jo sach kabhi nahi hui par dar hamesha laga?"
+    },
+    {
+      "id": "q069",
+      "cat": "family",
+      "hi": "घर में मेहमानों को कौन-सा गाना या कविता जबरन सुनानी पड़ती थी?",
+      "hl": "Ghar mein mehmanon ko kaun-sa gaana ya kavita jabran sunani padti thi?"
+    },
+    {
+      "id": "q070",
+      "cat": "family",
+      "hi": "बचपन के किस फ़ोटो को देखकर आज बहुत शर्म या हँसी आती है?",
+      "hl": "Bachpan ke kis photo ko dekhkar aaj bahut sharm ya hansi aati hai?"
+    },
+    {
+      "id": "q071",
+      "cat": "family",
+      "hi": "पढ़ाई करते वक़्त किताब के बीच में कौन-सी कॉमिक या मैगज़ीन छिपाते थे?",
+      "hl": "Padhai karte waqt kitab ke beech mein kaun-si comic ya magazine chhipate the?"
+    },
+    {
+      "id": "q072",
+      "cat": "family",
+      "hi": "अलमारी में छिपकर या रजाई में टॉर्च जलाकर क्या पढ़ा/खेला है?",
+      "hl": "Almari mein chhipkar ya razai mein torch jalakar kya padha/khela hai?"
+    },
+    {
+      "id": "q073",
+      "cat": "family",
+      "hi": "त्योहार (दिवाली/होली) का तुम्हारा सबसे ज़्यादा पागलपन भरा किस्सा क्या था?",
+      "hl": "Tyohaar (Diwali/Holi) ka tumhara sabse zyada pagalpan bhara kissa kya tha?"
+    },
+    {
+      "id": "q074",
+      "cat": "family",
+      "hi": "माता-पिता की कौन-सी एक बात अब बड़े होकर बिल्कुल सच लगती है?",
+      "hl": "Mata-pita ki kaun-si ek baat ab bade hokar bilkul sach lagti hai?"
+    },
+    {
+      "id": "q075",
+      "cat": "family",
+      "hi": "छोटा होने या बड़ा होने का कौन-सा बहाना घर में सबसे ज़्यादा इस्तेमाल किया?",
+      "hl": "Chhota hone ya bada hone ka kaun-sa bahana ghar mein sabse zyada istemal kiya?"
+    },
+    {
+      "id": "q076",
+      "cat": "family",
+      "hi": "गर्मियों में फ्रिज की बोतल ख़ाली छोड़कर वापस रखने पर क्या होता था?",
+      "hl": "Garmiyon mein fridge ki bottle khaali chhodkar wapas rakhne par kya hota tha?"
+    },
+    {
+      "id": "q077",
+      "cat": "family",
+      "hi": "पापा या बड़े भाई की कौन-सी चीज़ बिना पूछे चुपचाप ट्राई की थी?",
+      "hl": "Papa ya bade bhai ki kaun-si cheez bina poochhe chupchap try ki thi?"
+    },
+    {
+      "id": "q078",
+      "cat": "family",
+      "hi": "बचपन में सोते-सोते किस चीज़ को देखकर सबसे ज़्यादा डर गए थे?",
+      "hl": "Bachpan mein sote-sote kis cheez ko dekhkar sabse zyada dar gaye the?"
+    },
+    {
+      "id": "q079",
+      "cat": "family",
+      "hi": "घर में मेहमानों के आने पर चाय-बिस्कुट का सबसे अच्छा हिस्सा किसे मिलता था?",
+      "hl": "Ghar mein mehmanon ke aane par chai-biscuit ka sabse accha hissa kise milta tha?"
+    },
+    {
+      "id": "q080",
+      "cat": "family",
+      "hi": "वो पहला काम जो तुमने बड़े होने के जोश में ख़ुद किया और बुरी तरह बिगड़ गया?",
+      "hl": "Wo pehla kaam jo tumne bade hone ke josh mein khud kiya aur buri tarah bigad gaya?"
+    },
+    {
+      "id": "q081",
+      "cat": "family",
+      "hi": "बचपन में 'असली बड़ा आदमी' बनने की तुम्हारी परिभाषा क्या थी?",
+      "hl": "Bachpan mein 'asli bada aadmi' banne ki tumhari paribhasha kya thi?"
+    },
+    {
+      "id": "q082",
+      "cat": "mohalla",
+      "hi": "मोहल्ले में किस अंकल के घर से क्रिकेट बॉल लाने में सबसे ज़्यादा डर था?",
+      "hl": "Mohalle mein kis uncle ke ghar se cricket ball laane mein sabse zyada dar tha?"
+    },
+    {
+      "id": "q083",
+      "cat": "mohalla",
+      "hi": "गली क्रिकेट में टूटी हुई खिड़की का सबसे यादगार कांड क्या है?",
+      "hl": "Gali cricket mein tooti hui khidki ka sabse yaadgaar kaand kya hai?"
+    },
+    {
+      "id": "q084",
+      "cat": "mohalla",
+      "hi": "मोहल्ले की किस दुकान की 1 या 2 रुपये वाली टॉफ़ी/चीज़ सबसे बेस्ट थी?",
+      "hl": "Mohalle ki kis dukaan ki 1 ya 2 rupaye wali toffee/cheez sabse best thi?"
+    },
+    {
+      "id": "q085",
+      "cat": "mohalla",
+      "hi": "घंटी बजाकर भागने (डोरबेल प्रैंक) में कभी पकड़े गए हो?",
+      "hl": "Ghanti bajakar bhaagne (doorbell prank) mein kabhi pakde gaye ho?"
+    },
+    {
+      "id": "q086",
+      "cat": "mohalla",
+      "hi": "गर्मियों में बर्फ़ का गोला या पेप्सी स्टिक किस फ़्लेवर की खाते थे?",
+      "hl": "Garmiyon mein barf ka gola ya pepsi stick kis flavour ki khate the?"
+    },
+    {
+      "id": "q087",
+      "cat": "mohalla",
+      "hi": "मेले से ख़रीदी वो एक अजीब चीज़ जो अगले ही दिन टूट गई?",
+      "hl": "Mele se kharidi wo ek ajeeb cheez jo agle hi din toot gayi?"
+    },
+    {
+      "id": "q088",
+      "cat": "mohalla",
+      "hi": "ट्रेन या बस के लंबे सफ़र की सबसे प्यारी याद क्या है?",
+      "hl": "Train ya bus ke lambe safar ki sabse pyaari yaad kya hai?"
+    },
+    {
+      "id": "q089",
+      "cat": "mohalla",
+      "hi": "बचपन में किस टीवी शो के लिए ठीक समय पर घर दौड़ते थे?",
+      "hl": "Bachpan mein kis TV show ke liye theek samay par ghar daudte the?"
+    },
+    {
+      "id": "q090",
+      "cat": "mohalla",
+      "hi": "बचपन में तुम्हें किस अजीब चीज़ से बहुत डर लगता था जो अब मज़ाक लगती है?",
+      "hl": "Bachpan mein tumhe kis ajeeb cheez se bahut dar lagta tha jo ab mazaak lagti hai?"
+    },
+    {
+      "id": "q091",
+      "cat": "mohalla",
+      "hi": "पतंग उड़ाने या लूटने में सबसे अजीब हादसा क्या हुआ था?",
+      "hl": "Patang udaane ya lootne mein sabse ajeeb hadsa kya hua tha?"
+    },
+    {
+      "id": "q092",
+      "cat": "mohalla",
+      "hi": "पुराने नोकिया/कीपैड फ़ोन में तुम्हारा फेवरेट गेम कौन-सा था?",
+      "hl": "Purane keypad phone mein tumhara favourite game kaun-sa tha?"
+    },
+    {
+      "id": "q093",
+      "cat": "mohalla",
+      "hi": "सीडी/डीवीडी या वीडियो गेम पार्लर का कोई मज़ेदार किस्सा याद है?",
+      "hl": "CD/DVD ya video game parlour ka koi mazedaar kissa yaad hai?"
+    },
+    {
+      "id": "q094",
+      "cat": "mohalla",
+      "hi": "बारिश के पानी में कागज़ की नाव या कीचड़ से जुड़ा कोई किस्सा बताओ!",
+      "hl": "Baarish ke paani mein kaagaz ki naav ya keechad se juda koi kissa batao!"
+    },
+    {
+      "id": "q095",
+      "cat": "mohalla",
+      "hi": "अँधेरे में किस पड़ोसी के घर के सामने से हमेशा दौड़कर गुज़रते थे?",
+      "hl": "Andhere mein kis padosi ke ghar ke saamne se hamesha daudkar guzarte the?"
+    },
+    {
+      "id": "q096",
+      "cat": "mohalla",
+      "hi": "बचपन में किस चीज़ को इकट्ठा (कलेक्शन) करने का जुनून था — जैसे कंचे, स्टिकर या ताश?",
+      "hl": "Bachpan mein kis cheez ko ikattha (collection) karne ka junoon tha — jaise kanche, sticker ya taash?"
+    },
+    {
+      "id": "q097",
+      "cat": "mohalla",
+      "hi": "मोहल्ले में बिजली आते ही पूरा गली-चौक किस तरह चिल्लाता था?",
+      "hl": "Mohalle mein bijli aate hi poora gali-chowk kis tarah chillata tha?"
+    },
+    {
+      "id": "q098",
+      "cat": "mohalla",
+      "hi": "गर्मी के दोपहर में चुपके से बाहर खेलने जाने की ट्रिक क्या थी?",
+      "hl": "Garmi ki dopahar mein chupke se bahar khelne jaane ki trick kya thi?"
+    },
+    {
+      "id": "q099",
+      "cat": "mohalla",
+      "hi": "तुमने अपनी पहली साइकिल चलाने के दौरान कितनी बार घुटने छिलवाए?",
+      "hl": "Tumne apni pehli cycle chalane ke dauran kitni baar ghutne chhilwaye?"
+    },
+    {
+      "id": "q100",
+      "cat": "mohalla",
+      "hi": "सब्ज़ी वाले या कुल्फ़ी वाले की आवाज़ सुनते ही पहला रिएक्शन क्या होता था?",
+      "hl": "Sabzi wale ya kulfi wale ki aawaaz sunte hi pehla reaction kya hota tha?"
+    },
+    {
+      "id": "q101",
+      "cat": "mohalla",
+      "hi": "बचपन का सबसे अजीब सपना जो आज तक नहीं भूले?",
+      "hl": "Bachpan ka sabse ajeeb sapna jo aaj tak nahi bhoole?"
+    },
+    {
+      "id": "q102",
+      "cat": "mohalla",
+      "hi": "अगर एक दिन के लिए 10 साल का बच्चा बन जाओ, तो सबसे पहले क्या करोगे?",
+      "hl": "Agar ek din ke liye 10 saal ka baccha ban jao, to sabse pehle kya karoge?"
+    },
+    {
+      "id": "q103",
+      "cat": "mohalla",
+      "hi": "बचपन में बड़े होकर क्या बनने का सबसे अजीब सपना देखते थे?",
+      "hl": "Bachpan mein bade hokar kya banne ka sabse ajeeb sapna dekhte the?"
+    },
+    {
+      "id": "q104",
+      "cat": "mohalla",
+      "hi": "किस त्योहार के मेले में झूले पर बैठकर चिल्लाए थे?",
+      "hl": "Kis tyohaar ke mele mein jhoole par baithkar chillaye the?"
+    },
+    {
+      "id": "q105",
+      "cat": "mohalla",
+      "hi": "मोहल्ले के किसी कुत्ते या गाय से डरकर कौन-सा रास्ता बदल देते थे?",
+      "hl": "Mohalle ke kisi kutte ya gaay se darkar kaun-sa raasta badal dete the?"
+    },
+    {
+      "id": "q106",
+      "cat": "mohalla",
+      "hi": "ज़िंदगी का वो पहला 'जबरदस्त जुगाड़' जो तुमने ख़ुद सोचा था?",
+      "hl": "Zindagi ka wo pehla 'zabardast jugaad' jo tumne khud socha tha?"
+    },
+    {
+      "id": "q107",
+      "cat": "mohalla",
+      "hi": "शाम के 6 बजे के बाद घर से बाहर रहने का क्या नतीजा होता था?",
+      "hl": "Shaam ke 6 baje ke baad ghar se bahar rehne ka kya nateeja hota tha?"
+    },
+    {
+      "id": "q108",
+      "cat": "mohalla",
+      "hi": "बचपन की एक ऐसी खुशबू या आवाज़ जो तुरंत पुराने दिन याद दिला दे?",
+      "hl": "Bachpan ki ek aisi khushboo ya aawaaz jo turant purane din yaad dila de?"
+    }
+  ]
+}

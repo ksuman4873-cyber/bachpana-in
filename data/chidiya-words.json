@@ -1,0 +1,634 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "hi": "तोता",
+      "hl": "Tota",
+      "emoji": "🦜",
+      "flies": true
+    },
+    {
+      "id": 2,
+      "hi": "कौआ",
+      "hl": "Kauwa",
+      "emoji": "🐦‍⬛",
+      "flies": true
+    },
+    {
+      "id": 3,
+      "hi": "कबूतर",
+      "hl": "Kabutar",
+      "emoji": "🕊️",
+      "flies": true
+    },
+    {
+      "id": 4,
+      "hi": "चिड़िया",
+      "hl": "Chidiya",
+      "emoji": "🐦",
+      "flies": true
+    },
+    {
+      "id": 5,
+      "hi": "चील",
+      "hl": "Cheel",
+      "emoji": "🦅",
+      "flies": true
+    },
+    {
+      "id": 6,
+      "hi": "उल्लू",
+      "hl": "Ullu",
+      "emoji": "🦉",
+      "flies": true
+    },
+    {
+      "id": 7,
+      "hi": "मोर",
+      "hl": "Mor",
+      "emoji": "🦚",
+      "flies": true
+    },
+    {
+      "id": 8,
+      "hi": "बत्तख़",
+      "hl": "Battakh",
+      "emoji": "🦆",
+      "flies": true
+    },
+    {
+      "id": 9,
+      "hi": "हंस",
+      "hl": "Hans",
+      "emoji": "🦢",
+      "flies": true
+    },
+    {
+      "id": 10,
+      "hi": "फ़्लेमिंगो",
+      "hl": "Flamingo",
+      "emoji": "🦩",
+      "flies": true
+    },
+    {
+      "id": 11,
+      "hi": "कोयल",
+      "hl": "Koyal",
+      "emoji": "🐦",
+      "flies": true
+    },
+    {
+      "id": 12,
+      "hi": "मैना",
+      "hl": "Maina",
+      "emoji": "🐤",
+      "flies": true
+    },
+    {
+      "id": 13,
+      "hi": "गौरैया",
+      "hl": "Gauraiya",
+      "emoji": "🐥",
+      "flies": true
+    },
+    {
+      "id": 14,
+      "hi": "गिद्ध",
+      "hl": "Giddh",
+      "emoji": "🦅",
+      "flies": true
+    },
+    {
+      "id": 15,
+      "hi": "चमगादड़",
+      "hl": "Chamgadad",
+      "emoji": "🦇",
+      "flies": true
+    },
+    {
+      "id": 16,
+      "hi": "तितली",
+      "hl": "Titli",
+      "emoji": "🦋",
+      "flies": true
+    },
+    {
+      "id": 17,
+      "hi": "मधुमक्खी",
+      "hl": "Madhumakkhi",
+      "emoji": "🐝",
+      "flies": true
+    },
+    {
+      "id": 18,
+      "hi": "मच्छर",
+      "hl": "Macchar",
+      "emoji": "🦟",
+      "flies": true
+    },
+    {
+      "id": 19,
+      "hi": "मक्खी",
+      "hl": "Makkhi",
+      "emoji": "🪰",
+      "flies": true
+    },
+    {
+      "id": 20,
+      "hi": "जुगनू",
+      "hl": "Jugnu",
+      "emoji": "✨",
+      "flies": true
+    },
+    {
+      "id": 21,
+      "hi": "टिड्डा",
+      "hl": "Tidda",
+      "emoji": "🦗",
+      "flies": true
+    },
+    {
+      "id": 22,
+      "hi": "पतंगा",
+      "hl": "Patanga",
+      "emoji": "🦋",
+      "flies": true
+    },
+    {
+      "id": 23,
+      "hi": "ड्रैगनफ़्लाई",
+      "hl": "Dragonfly",
+      "emoji": "🪰",
+      "flies": true
+    },
+    {
+      "id": 24,
+      "hi": "पतंग",
+      "hl": "Patang",
+      "emoji": "🪁",
+      "flies": true
+    },
+    {
+      "id": 25,
+      "hi": "हवाई जहाज़",
+      "hl": "Hawai Jahaz",
+      "emoji": "✈️",
+      "flies": true
+    },
+    {
+      "id": 26,
+      "hi": "हेलीकॉप्टर",
+      "hl": "Helicopter",
+      "emoji": "🚁",
+      "flies": true
+    },
+    {
+      "id": 27,
+      "hi": "रॉकेट",
+      "hl": "Rocket",
+      "emoji": "🚀",
+      "flies": true
+    },
+    {
+      "id": 28,
+      "hi": "पैराशूट",
+      "hl": "Parachute",
+      "emoji": "🪂",
+      "flies": true
+    },
+    {
+      "id": 29,
+      "hi": "हॉट एयर बलून",
+      "hl": "Hot Air Balloon",
+      "emoji": "🎈",
+      "flies": true
+    },
+    {
+      "id": 30,
+      "hi": "ड्रोन",
+      "hl": "Drone",
+      "emoji": "🛸",
+      "flies": true
+    },
+    {
+      "id": 31,
+      "hi": "कागज़ का जहाज़",
+      "hl": "Kaagaz ka Jahaz",
+      "emoji": "📄",
+      "flies": true
+    },
+    {
+      "id": 32,
+      "hi": "गुब्बारा (गैस वाला)",
+      "hl": "Gas Gubbara",
+      "emoji": "🎈",
+      "flies": true
+    },
+    {
+      "id": 33,
+      "hi": "फ़ाइटर जेट",
+      "hl": "Fighter Jet",
+      "emoji": "🛩️",
+      "flies": true
+    },
+    {
+      "id": 34,
+      "hi": "बूमरैंग",
+      "hl": "Boomerang",
+      "emoji": "🪃",
+      "flies": true
+    },
+    {
+      "id": 35,
+      "hi": "उड़नतश्तरी",
+      "hl": "Udan Tashtari",
+      "emoji": "🛸",
+      "flies": true
+    },
+    {
+      "id": 36,
+      "hi": "बुलबुल",
+      "hl": "Bulbul",
+      "emoji": "🐦",
+      "flies": true
+    },
+    {
+      "id": 37,
+      "hi": "नीलकंठ",
+      "hl": "Neelkanth",
+      "emoji": "🐦",
+      "flies": true
+    },
+    {
+      "id": 38,
+      "hi": "सारस",
+      "hl": "Saaras",
+      "emoji": "🦩",
+      "flies": true
+    },
+    {
+      "id": 39,
+      "hi": "बाज़",
+      "hl": "Baaz",
+      "emoji": "🦅",
+      "flies": true
+    },
+    {
+      "id": 40,
+      "hi": "पपीहा",
+      "hl": "Papeeha",
+      "emoji": "🐦",
+      "flies": true
+    },
+    {
+      "id": 41,
+      "hi": "सीगल",
+      "hl": "Seagull",
+      "emoji": "🕊️",
+      "flies": true
+    },
+    {
+      "id": 42,
+      "hi": "पेलिकन",
+      "hl": "Pelican",
+      "emoji": "🦢",
+      "flies": true
+    },
+    {
+      "id": 43,
+      "hi": "ब्या पक्षी",
+      "hl": "Baya Pakshi",
+      "emoji": "🐤",
+      "flies": true
+    },
+    {
+      "id": 44,
+      "hi": "भँवरा",
+      "hl": "Bhanwra",
+      "emoji": "🐝",
+      "flies": true
+    },
+    {
+      "id": 45,
+      "hi": "ततैया",
+      "hl": "Tataiya",
+      "emoji": "🐝",
+      "flies": true
+    },
+    {
+      "id": 46,
+      "hi": "भैंस",
+      "hl": "Bhains",
+      "emoji": "🐃",
+      "flies": false
+    },
+    {
+      "id": 47,
+      "hi": "गाय",
+      "hl": "Gaay",
+      "emoji": "🐄",
+      "flies": false
+    },
+    {
+      "id": 48,
+      "hi": "हाथी",
+      "hl": "Haathi",
+      "emoji": "🐘",
+      "flies": false
+    },
+    {
+      "id": 49,
+      "hi": "शेर",
+      "hl": "Sher",
+      "emoji": "🦁",
+      "flies": false
+    },
+    {
+      "id": 50,
+      "hi": "बकरी",
+      "hl": "Bakri",
+      "emoji": "🐐",
+      "flies": false
+    },
+    {
+      "id": 51,
+      "hi": "कुत्ता",
+      "hl": "Kutta",
+      "emoji": "🐕",
+      "flies": false
+    },
+    {
+      "id": 52,
+      "hi": "बिल्ली",
+      "hl": "Billi",
+      "emoji": "🐈",
+      "flies": false
+    },
+    {
+      "id": 53,
+      "hi": "घोड़ा",
+      "hl": "Ghoda",
+      "emoji": "🐎",
+      "flies": false
+    },
+    {
+      "id": 54,
+      "hi": "ऊँट",
+      "hl": "Oont",
+      "emoji": "🐪",
+      "flies": false
+    },
+    {
+      "id": 55,
+      "hi": "गधा",
+      "hl": "Gadha",
+      "emoji": "🫏",
+      "flies": false
+    },
+    {
+      "id": 56,
+      "hi": "बंदर",
+      "hl": "Bandar",
+      "emoji": "🐒",
+      "flies": false
+    },
+    {
+      "id": 57,
+      "hi": "कछुआ",
+      "hl": "Kachhua",
+      "emoji": "🐢",
+      "flies": false
+    },
+    {
+      "id": 58,
+      "hi": "मेंढक",
+      "hl": "Mendhak",
+      "emoji": "🐸",
+      "flies": false
+    },
+    {
+      "id": 59,
+      "hi": "साँप",
+      "hl": "Saanp",
+      "emoji": "🐍",
+      "flies": false
+    },
+    {
+      "id": 60,
+      "hi": "मछली",
+      "hl": "Machhli",
+      "emoji": "🐟",
+      "flies": false
+    },
+    {
+      "id": 61,
+      "hi": "मगरमच्छ",
+      "hl": "Magarmachh",
+      "emoji": "🐊",
+      "flies": false
+    },
+    {
+      "id": 62,
+      "hi": "खरगोश",
+      "hl": "Khargosh",
+      "emoji": "🐇",
+      "flies": false
+    },
+    {
+      "id": 63,
+      "hi": "चूहा",
+      "hl": "Chooha",
+      "emoji": "🐁",
+      "flies": false
+    },
+    {
+      "id": 64,
+      "hi": "पेंगुइन",
+      "hl": "Penguin",
+      "emoji": "🐧",
+      "flies": false
+    },
+    {
+      "id": 65,
+      "hi": "शुतुरमुर्ग",
+      "hl": "Shuturmurg",
+      "emoji": "🦤",
+      "flies": false
+    },
+    {
+      "id": 66,
+      "hi": "चप्पल",
+      "hl": "Chappal",
+      "emoji": "🩴",
+      "flies": false
+    },
+    {
+      "id": 67,
+      "hi": "बस्ता (बैग)",
+      "hl": "School Bag",
+      "emoji": "🎒",
+      "flies": false
+    },
+    {
+      "id": 68,
+      "hi": "कुर्सी",
+      "hl": "Kursi",
+      "emoji": "🪑",
+      "flies": false
+    },
+    {
+      "id": 69,
+      "hi": "मेज़",
+      "hl": "Mez",
+      "emoji": "🪵",
+      "flies": false
+    },
+    {
+      "id": 70,
+      "hi": "फ्रिज",
+      "hl": "Fridge",
+      "emoji": "🧊",
+      "flies": false
+    },
+    {
+      "id": 71,
+      "hi": "अलमारी",
+      "hl": "Almari",
+      "emoji": "🚪",
+      "flies": false
+    },
+    {
+      "id": 72,
+      "hi": "साइकिल",
+      "hl": "Cycle",
+      "emoji": "🚲",
+      "flies": false
+    },
+    {
+      "id": 73,
+      "hi": "रेलगाड़ी",
+      "hl": "Train",
+      "emoji": "🚂",
+      "flies": false
+    },
+    {
+      "id": 74,
+      "hi": "बस",
+      "hl": "Bus",
+      "emoji": "🚌",
+      "flies": false
+    },
+    {
+      "id": 75,
+      "hi": "ट्रक",
+      "hl": "Truck",
+      "emoji": "🚚",
+      "flies": false
+    },
+    {
+      "id": 76,
+      "hi": "ऑटो रिक्शा",
+      "hl": "Auto Rickshaw",
+      "emoji": "🛺",
+      "flies": false
+    },
+    {
+      "id": 77,
+      "hi": "स्कूटर",
+      "hl": "Scooter",
+      "emoji": "🛵",
+      "flies": false
+    },
+    {
+      "id": 78,
+      "hi": "समोसा",
+      "hl": "Samosa",
+      "emoji": "🥟",
+      "flies": false
+    },
+    {
+      "id": 79,
+      "hi": "लोटा",
+      "hl": "Lota",
+      "emoji": "🫙",
+      "flies": false
+    },
+    {
+      "id": 80,
+      "hi": "कड़ाही",
+      "hl": "Kadahi",
+      "emoji": "🍳",
+      "flies": false
+    },
+    {
+      "id": 81,
+      "hi": "बाल्टी",
+      "hl": "Balti",
+      "emoji": "🪣",
+      "flies": false
+    },
+    {
+      "id": 82,
+      "hi": "तकिया",
+      "hl": "Takiya",
+      "emoji": "🛏️",
+      "flies": false
+    },
+    {
+      "id": 83,
+      "hi": "किताब",
+      "hl": "Kitab",
+      "emoji": "📘",
+      "flies": false
+    },
+    {
+      "id": 84,
+      "hi": "चाय का कप",
+      "hl": "Chai ka Cup",
+      "emoji": "☕",
+      "flies": false
+    },
+    {
+      "id": 85,
+      "hi": "जूता",
+      "hl": "Joota",
+      "emoji": "👟",
+      "flies": false
+    },
+    {
+      "id": 86,
+      "hi": "पंखा (छत का)",
+      "hl": "Ceiling Fan",
+      "emoji": "🌀",
+      "flies": false
+    },
+    {
+      "id": 87,
+      "hi": "कूलर",
+      "hl": "Cooler",
+      "emoji": "🧊",
+      "flies": false
+    },
+    {
+      "id": 88,
+      "hi": "गेंद",
+      "hl": "Gend",
+      "emoji": "⚽",
+      "flies": false
+    },
+    {
+      "id": 89,
+      "hi": "आलू",
+      "hl": "Aaloo",
+      "emoji": "🥔",
+      "flies": false
+    },
+    {
+      "id": 90,
+      "hi": "टीवी",
+      "hl": "TV",
+      "emoji": "📺",
+      "flies": false
+    }
+  ]
+}

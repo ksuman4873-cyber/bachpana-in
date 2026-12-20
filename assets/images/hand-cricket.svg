@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+  <rect width="360" height="210" rx="14" fill="#fff7ed"/>
+  <path d="M0 42h360M0 84h360M0 126h360M0 168h360" stroke="#fed7aa" stroke-width="1.5"/>
+  <line x1="34" y1="0" x2="34" y2="210" stroke="#ef8e8e" stroke-width="2"/>
+  <!-- Stumps -->
+  <g transform="translate(66 56)">
+    <rect x="0" y="16" width="12" height="114" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+    <rect x="24" y="16" width="12" height="114" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+    <rect x="48" y="16" width="12" height="114" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+    <rect x="0" y="8" width="28" height="8" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+    <rect x="32" y="8" width="28" height="8" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+  </g>
+  <!-- Cricket bat -->
+  <g transform="translate(198 20) rotate(24)">
+    <rect x="16" y="0" width="16" height="44" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <rect x="0" y="42" width="48" height="118" rx="8" fill="#fcd34d" stroke="#78350f" stroke-width="3.5"/>
+    <line x1="24" y1="44" x2="24" y2="156" stroke="#d97706" stroke-width="3"/>
+  </g>
+  <!-- Red cricket ball -->
+  <circle cx="286" cy="70" r="28" fill="#dc2626" stroke="#7f1d1d" stroke-width="3.5"/>
+  <path d="M266 54 q22 18 40 34" fill="none" stroke="#fef3c7" stroke-width="3" stroke-dasharray="5 4"/>
+  <!-- Big number 6 badge -->
+  <circle cx="152" cy="146" r="32" fill="#1e4d8c" stroke="#ffffff" stroke-width="4"/>
+  <text x="152" y="159" text-anchor="middle" font-family="'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif" font-weight="900" font-size="38" fill="#fde047">6!</text>
+</svg>

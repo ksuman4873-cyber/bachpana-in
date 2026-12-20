@@ -1,0 +1,105 @@
+.letter-wheel-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.letter-disc {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fef08a, #facc15);
+  border: 4px solid var(--border-ink);
+  box-shadow: var(--shadow-ink-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 900;
+  color: #7c2d12;
+  transition: transform 0.2s ease;
+}
+
+.letter-disc.spinning {
+  animation: wheelSpin 0.16s linear infinite;
+}
+
+@keyframes wheelSpin {
+  0% { transform: scale(0.95) rotate(-5deg); }
+  50% { transform: scale(1.06) rotate(5deg); }
+  100% { transform: scale(0.95) rotate(-5deg); }
+}
+
+.np-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .np-fields-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.np-field label {
+  display: block;
+  font-weight: 800;
+  color: var(--blue-ink);
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+}
+
+.vote-category-block {
+  margin-bottom: 16px;
+  border: 2px solid var(--border-ink);
+  border-radius: 14px;
+  padding: 12px;
+  background: #fffdf8;
+}
+
+.vote-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1.5px dashed var(--blue-line);
+}
+
+.vote-row:last-child { border-bottom: 0; }
+
+.vote-word {
+  font-weight: 800;
+  color: var(--ink);
+  background: #fef9c3;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-ink);
+}
+
+.vote-word.dup { background: #ffedd5; }
+.vote-word.blank { background: #e2e8f0; color: #64748b; }
+
+.vote-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.vote-btn {
+  min-height: 38px;
+  min-width: 44px;
+  border: 2px solid var(--border-ink);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 800;
+}
+
+.vote-btn.active-yes { background: #bbf7d0; border-color: #15803d; }
+.vote-btn.active-no { background: #fecaca; border-color: #b91c1c; }
