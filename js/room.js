@@ -1,11 +1,10 @@
 /**
- * बचपना.इन — Real Supabase Realtime Room Engine
+ * बचपना.इन — Real Supabase Realtime Room Engine (v1.1)
  * Channel: bachpana-room-{CODE}
- * Features:
- *   - No login (random secret playerId persisted in localStorage)
- *   - Presence (online players, device type, join order, deterministic host transfer)
- *   - Broadcast (game state, UTC timers, actions, reactions, reconnect snapshots, kick)
- *   - Zero-Demo: If Supabase isn't configured, fails honestly with setup message!
+ * Upgrades in v1.1:
+ *   - Tracks gameId + gameUpdatedAt in Presence for accurate room lookup
+ *   - Adds silent findRoomGame(code) so entering any room code opens its real game
+ *   - Fixes game_select broadcast handling (safe /games/*.html redirect + auto-join)
  */
 (function () {
   const ID_KEY = 'bachpana_player_id';
@@ -19,7 +18,12 @@
   let myJoinedAt = 0;
   let playersMap = new Map();
   let kicked = false;
+  let switching = false;
   let handlers = {};
+
+  function isValidGamePath(p) {
+    return typeof p === 'string' && p.startsWith('/games/') && p.endsWith('.html') && !p.includes('..');
+  }
 
   function getProfile() {
     let id = localStorage.getItem(ID_KEY);
@@ -97,7 +101,7 @@
       const metas = state[key] || [];
       if (!metas.length) return;
       // Pick the earliest connected entry for that player key
-      const sorted = [...metas].sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+      const sorted = [...metas].sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0));
       const m = sorted[0];
       if (!m || !m.id) return;
       next.set(m.id, {
@@ -105,6 +109,8 @@
         name: String(m.name || 'Player').slice(0, 18),
         avatar: m.avatar || '😀',
         device: m.device || 'mobile',
+        gameId: m.gameId || '',
+        gameUpdatedAt: Number(m.gameUpdatedAt) || Number(m.joinedAt) || 0,
         joinedAt: Number(m.joinedAt) || Date.now()
       });
     });
@@ -136,8 +142,99 @@
     }
   }
 
+  // Silently probes a room's Presence (never calls track) to detect which game it belongs to
+  async function findRoomGame(code, timeoutMs = 4500) {
+    const cleanCode = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    if (cleanCode.length < 4) return { ok: false, error: 'INVALID_CODE' };
+
+    const sb = getSupabase();
+    if (sb.error) return { ok: false, error: sb.error };
+
+    const channelName = `${window.BACHPANA_CONFIG.REALTIME_PREFIX}${cleanCode}`;
+    const probeKey = window.BACHPANA_DEVICE.randomId('probe');
+    const probeChannel = sb.client.channel(channelName, {
+      config: {
+        presence: { key: probeKey },
+        broadcast: { self: false, ack: false }
+      }
+    });
+
+    return new Promise((resolve) => {
+      let done = false;
+      let waitTimer = null;
+      let capTimer = null;
+
+      const finish = async (result) => {
+        if (done) return;
+        done = true;
+        clearTimeout(waitTimer);
+        clearTimeout(capTimer);
+        try { await sb.client.removeChannel(probeChannel); } catch (_) {}
+        resolve(result);
+      };
+
+      const collectMembers = () => {
+        const state = probeChannel.presenceState();
+        const all = [];
+        Object.keys(state).forEach((key) => {
+          (state[key] || []).forEach((m) => {
+            if (m && m.id) all.push(m);
+          });
+        });
+        return all;
+      };
+
+      const tryResolve = () => {
+        const all = collectMembers();
+        // Prefer latest gameUpdatedAt so even mid-switch rooms resolve to the new game
+        const withGame = all
+          .filter((m) => Boolean(m.gameId))
+          .sort((a, b) => {
+            const ua = Number(a.gameUpdatedAt) || Number(a.joinedAt) || 0;
+            const ub = Number(b.gameUpdatedAt) || Number(b.joinedAt) || 0;
+            if (ub !== ua) return ub - ua;
+            return (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0);
+          });
+        if (withGame.length > 0) {
+          const game = window.BACHPANA_CONFIG.GAMES.find((g) => g.id === withGame[0].gameId);
+          if (game) {
+            finish({ ok: true, game, code: cleanCode, playersCount: all.length });
+            return true;
+          }
+        }
+        return false;
+      };
+
+      probeChannel.on('presence', { event: 'sync' }, () => {
+        tryResolve();
+      });
+
+      probeChannel.subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          if (tryResolve()) return;
+          waitTimer = setTimeout(() => {
+            if (tryResolve()) return;
+            const all = collectMembers();
+            if (all.length > 0) {
+              finish({ ok: false, error: 'GAME_UNKNOWN' });
+            } else {
+              finish({ ok: false, error: 'ROOM_NOT_FOUND' });
+            }
+          }, 1800);
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          finish({ ok: false, error: status });
+        }
+      });
+
+      capTimer = setTimeout(() => {
+        finish({ ok: false, error: 'TIMEOUT' });
+      }, timeoutMs);
+    });
+  }
+
   async function joinRoom({ code, gameId, name, avatar, isCreator = false, callbacks = {} }) {
     kicked = false;
+    switching = false;
     handlers = callbacks;
     currentCode = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
     currentGameId = gameId || '';
@@ -150,11 +247,13 @@
     if (currentCode.length < 4) return { ok: false, error: 'INVALID_CODE' };
 
     if (channel) {
-      try { await channel.unsubscribe(); } catch (_) {}
+      try { await sb.client.removeChannel(channel); } catch (_) {
+        try { await channel.unsubscribe(); } catch (__) {}
+      }
       channel = null;
     }
 
-    // Preserve earliest join timestamp across refresh within same room if stored
+    // Preserve earliest join timestamp across refresh & game switch within same room
     const roomStampKey = `bachpana_joined_${currentCode}`;
     const savedStamp = Number(sessionStorage.getItem(roomStampKey) || 0);
     if (savedStamp > 0) {
@@ -165,9 +264,10 @@
       sessionStorage.setItem(roomStampKey, String(myJoinedAt));
     }
 
-    // Update URL cleanly without reload so refresh reconnects to same room
+    // Keep clean room URL without auto flag so manual refreshes behave cleanly
     const url = new URL(window.location.href);
     url.searchParams.set('room', currentCode);
+    url.searchParams.delete('auto');
     window.history.replaceState({}, '', url.toString());
 
     const channelName = `${window.BACHPANA_CONFIG.REALTIME_PREFIX}${currentCode}`;
@@ -207,9 +307,14 @@
           handlers.onReaction(payload);
           return;
         }
-        if (ev === 'game_select' && handlers.onGameSelect && payload.gamePath) {
+        if (ev === 'game_select' && isValidGamePath(payload.gamePath)) {
           if (payload.gameId !== currentGameId) {
-            window.location.href = `${payload.gamePath}?room=${encodeURIComponent(currentCode)}`;
+            if (handlers.onGameSelect) {
+              handlers.onGameSelect(payload);
+            } else if (!switching) {
+              switching = true;
+              window.location.href = `${payload.gamePath}?room=${encodeURIComponent(currentCode)}&auto=1`;
+            }
           }
           return;
         }
@@ -227,6 +332,8 @@
             name: profile.name,
             avatar: profile.avatar,
             device: window.BACHPANA_DEVICE.deviceType(),
+            gameId: currentGameId,
+            gameUpdatedAt: Date.now(),
             joinedAt: myJoinedAt
           });
           // Ask host for latest snapshot (for mid-game reconnect)
@@ -256,14 +363,16 @@
     if (channel) {
       const ch = channel;
       channel = null;
+      try { await ch.untrack(); } catch (_) {}
       try {
-        await ch.untrack();
-        await ch.unsubscribe();
+        if (client) await client.removeChannel(ch);
+        else await ch.unsubscribe();
       } catch (_) {}
     }
     playersMap.clear();
     const url = new URL(window.location.href);
     url.searchParams.delete('room');
+    url.searchParams.delete('auto');
     window.history.replaceState({}, '', url.toString());
   }
 
@@ -283,9 +392,10 @@
     });
   }
 
-  async function switchGame(gameId, gamePath) {
-    if (!isHost()) return;
-    await send('game_select', { gameId, gamePath });
+  async function switchGame(gameId, gamePath, gameName = '') {
+    if (!isHost() || !gameId || !isValidGamePath(gamePath)) return false;
+    await send('game_select', { gameId, gamePath, gameName });
+    return true;
   }
 
   window.BACHPANA_ROOM = {
@@ -298,6 +408,7 @@
     wasKicked: () => kicked,
     getJoinUrl,
     getWhatsAppShareUrl,
+    findRoomGame,
     joinRoom,
     leaveRoom,
     send,

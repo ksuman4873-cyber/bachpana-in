@@ -1,26 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
 :root {
-  --paper: #fffdf5;
-  --paper-alt: #fcf7e8;
-  --ink: #1b2845;
-  --ink-muted: #4a5a78;
-  --blue-ink: #1e4d8c;
-  --blue-line: #cfe0f5;
-  --red-margin: #ea7878;
-  --accent-yellow: #fde047;
-  --accent-amber: #f59e0b;
+  --paper: #fcfaf5;
+  --paper-alt: #f4f1ea;
+  --ink: #0f172a;
+  --ink-muted: #526277;
+  --blue-ink: #1d4b8f;
+  --blue-ink-hover: #163a70;
+  --blue-soft: #eef4fc;
+  --blue-line: rgba(59, 130, 246, 0.11);
+  --red-margin: rgba(220, 88, 88, 0.24);
+  --accent-yellow: #facc15;
+  --accent-amber: #d97706;
   --accent-green: #16a34a;
   --accent-red: #dc2626;
   --accent-pink: #db2777;
   --card-bg: #ffffff;
-  --border-ink: #1e3a5f;
-  --shadow-ink: 4px 4px 0px #1e3a5f;
-  --shadow-ink-sm: 2px 2px 0px #1e3a5f;
-  --shadow-ink-lg: 6px 6px 0px #1e3a5f;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-ink: #c6d2e1;
+  --shadow-ink-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-ink: 0 10px 26px -10px rgba(15, 23, 42, 0.1), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-ink-lg: 0 20px 40px -14px rgba(15, 23, 42, 0.16), 0 6px 16px -4px rgba(15, 23, 42, 0.06);
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
-  --font-display: 'Baloo 2', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-  --font-body: 'Noto Sans Devanagari', 'Baloo 2', system-ui, -apple-system, sans-serif;
+  --font-display: 'Poppins', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Noto Sans Devanagari', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --header-h: 64px;
 }
 
@@ -38,10 +43,13 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background-color: var(--paper);
-  line-height: 1.5;
+  line-height: 1.62;
   min-height: 100vh;
   overflow-x: hidden;
   font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 img, svg {
@@ -64,7 +72,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent-amber);
+  outline: 2px solid var(--blue-ink);
   outline-offset: 2px;
 }
 

@@ -1,5 +1,9 @@
 /**
- * बचपना.इन — Shared UI Helpers (Header, Lobby, Toasts, Floating Reactions, Setup Banner)
+ * बचपना.इन — Shared UI Helpers (v1.1)
+ * Includes:
+ *   - 1.5s emoji reaction cooldown (window.__bpLastReactAt) to protect Supabase quota
+ *   - Switch-game confirmation modal + broadcast notification + seamless auto-rejoin
+ *   - Automatic wrong-game redirect if someone pastes another game's room code on a game page
  */
 (function () {
   function esc(str) {
@@ -25,9 +29,89 @@
     box.appendChild(el);
     setTimeout(() => {
       el.style.opacity = '0';
-      el.style.transition = 'opacity 0.2s';
+      el.style.transform = 'translateY(-6px)';
+      el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
       setTimeout(() => el.remove(), 220);
     }, ms);
+  }
+
+  function removeModalById(id) {
+    const existing = document.getElementById(id);
+    if (existing) existing.remove();
+  }
+
+  function showSwitchConfirmModal({ targetName, roomCode, onConfirm }) {
+    removeModalById('bp-switch-modal');
+    const i18n = window.BACHPANA_I18N;
+    const hi = i18n.lang === 'hi';
+
+    const backdrop = document.createElement('div');
+    backdrop.id = 'bp-switch-modal';
+    backdrop.className = 'modal-backdrop';
+    backdrop.setAttribute('data-dismissible', 'true');
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'bp-switch-title');
+
+    backdrop.innerHTML = `
+      <div class="modal-box paper-card confirm-modal-card">
+        <div class="confirm-modal-badge">${hi ? 'गेम स्विच कन्फ़र्मेशन' : 'Game Switch Confirmation'}</div>
+        <h3 id="bp-switch-title" class="confirm-modal-title">
+          ${hi ? 'दूसरा गेम चुनें?' : 'Dusra game chunein?'}
+        </h3>
+        <p class="confirm-modal-desc">
+          ${hi
+            ? `क्या आप वाकई सभी खिलाड़ियों को <strong>${esc(targetName)}</strong> में ले जाना चाहते हैं?`
+            : `Kya aap waqai sabhi khiladiyon ko <strong>${esc(targetName)}</strong> mein le jaana chahte hain?`}
+        </p>
+        <p class="confirm-modal-note">
+          ${hi
+            ? `रूम कोड <strong>${esc(roomCode)}</strong> वही रहेगा और सभी खिलाड़ी अपने आप नए गेम में जुड़ जाएँगे।`
+            : `Room code <strong>${esc(roomCode)}</strong> wahi rahega aur sabhi khiladi apne aap naye game mein jud jayenge.`}
+        </p>
+        <div class="confirm-modal-actions">
+          <button type="button" id="bp-switch-cancel" class="btn">
+            ${hi ? 'रद्द करें' : 'Cancel'}
+          </button>
+          <button type="button" id="bp-switch-confirm" class="btn btn-primary">
+            ${hi ? 'हाँ, गेम बदलें →' : 'Haan, Badlein →'}
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(backdrop);
+
+    const closeModal = () => {
+      document.removeEventListener('keydown', onEsc);
+      backdrop.remove();
+    };
+    const onEsc = (e) => {
+      if (e.key === 'Escape') closeModal();
+    };
+
+    document.addEventListener('keydown', onEsc);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.getElementById('bp-switch-cancel').addEventListener('click', () => {
+      window.BACHPANA_AUDIO.click();
+      closeModal();
+    });
+
+    const confirmBtn = document.getElementById('bp-switch-confirm');
+    const cancelBtn = document.getElementById('bp-switch-cancel');
+    confirmBtn.addEventListener('click', async () => {
+      window.BACHPANA_AUDIO.click();
+      confirmBtn.disabled = true;
+      cancelBtn.disabled = true;
+      confirmBtn.textContent = hi ? 'बदल रहे हैं...' : 'Badal rahe hain...';
+      try {
+        await onConfirm();
+      } finally {
+        closeModal();
+      }
+    });
   }
 
   function renderHeader(activeHome = false) {
@@ -90,15 +174,16 @@
         <span>${esc(i18n.pick(r))}</span>
       </button>
     `).join('');
-   bar.querySelectorAll('.react-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const now = Date.now();
-    if (now - (window.__bpLastReactAt || 0) < 1500) return;
-    window.__bpLastReactAt = now;
-    window.BACHPANA_AUDIO.react();
-    window.BACHPANA_ROOM.sendReaction(btn.getAttribute('data-react'));
-  });
-});
+    // 1.5s cooldown preserved to protect Supabase Realtime message quota
+    bar.querySelectorAll('.react-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const now = Date.now();
+        if (now - (window.__bpLastReactAt || 0) < 1500) return;
+        window.__bpLastReactAt = now;
+        window.BACHPANA_AUDIO.react();
+        window.BACHPANA_ROOM.sendReaction(btn.getAttribute('data-react'));
+      });
+    });
   }
 
   function showReactionBar(show) {
@@ -191,29 +276,32 @@
     const root = document.getElementById('game-app');
     const urlParams = new URLSearchParams(window.location.search);
     const urlRoom = (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+    const isAutoSwitch = urlParams.get('auto') === '1';
     const saved = room.getProfile();
     let chosenAvatar = saved.avatar || window.BACHPANA_CONFIG.AVATARS[0];
     let joined = false;
+    let switchingRoom = false;
 
     function showEntryScreen(errCode = '') {
       showReactionBar(false);
+      removeModalById('bp-switch-modal');
       const showSetup = !window.isSupabaseConfigured() || errCode === 'NOT_CONFIGURED' || errCode === 'SDK_MISSING';
       root.innerHTML = `
-        <div class="paper-card tape anim-fade-up" style="max-width:600px;margin:12px auto;">
-          <div class="flex items-center gap-2 mb-1">
+        <div class="paper-card tape anim-fade-up entry-card">
+          <div class="flex items-center flex-wrap gap-1 mb-1">
             <span class="chip ${gameMeta.chipColor}">${esc(i18n.pick(gameMeta.tag))}</span>
             <span class="chip">${esc(i18n.t('playersRange', { min: gameMeta.minPlayers, max: gameMeta.maxPlayers }))}</span>
           </div>
-          <h1 style="font-family:var(--font-display);margin:4px 0 6px;color:var(--blue-ink);font-size:clamp(1.5rem,4vw,2rem);">
+          <h1 class="entry-title">
             ${esc(i18n.pick(gameMeta.name))}
           </h1>
-          <p style="margin:0 0 12px;color:var(--ink-muted);">${esc(i18n.pick(gameMeta.desc))}</p>
+          <p class="entry-desc">${esc(i18n.pick(gameMeta.desc))}</p>
           ${showSetup ? renderSetupNoticeHtml(errCode || 'NOT_CONFIGURED') : ''}
-          <label for="bp-name" style="font-weight:800;">${esc(i18n.t('yourName'))}</label>
+          <label for="bp-name" class="field-label">${esc(i18n.t('yourName'))}</label>
           <input id="bp-name" class="text-input mt-1 mb-2" maxlength="18" placeholder="${esc(i18n.t('namePlaceholder'))}" value="${esc(saved.name)}" autocomplete="nickname" />
-          <div style="font-weight:800;">${esc(i18n.t('pickAvatar'))}</div>
+          <div class="field-label">${esc(i18n.t('pickAvatar'))}</div>
           <div id="bp-avatars" class="avatar-grid"></div>
-          <div style="display:grid;grid-template-columns:1fr;gap:10px;" class="mt-2">
+          <div class="entry-actions mt-2">
             ${urlRoom ? `
               <button type="button" id="bp-join-url" class="btn btn-green btn-lg">
                 ${esc(i18n.t('joinRoom'))} (${esc(urlRoom)}) →
@@ -226,34 +314,60 @@
                 ${esc(i18n.t('createRoom'))} →
               </button>
               <div class="input-group">
-                <input id="bp-code-input" class="text-input code-input" maxlength="8" placeholder="${esc(i18n.t('roomCodePh'))}" />
+                <input id="bp-code-input" class="text-input code-input" maxlength="8" autocomplete="off" placeholder="${esc(i18n.t('roomCodePh'))}" />
                 <button type="button" id="bp-join-btn" class="btn btn-yellow">${esc(i18n.t('joinRoom'))}</button>
               </div>
             `}
           </div>
-          <div id="bp-entry-err" class="mt-1" style="color:var(--accent-red);font-weight:700;"></div>
+          <div id="bp-entry-err" class="mt-1 entry-err"></div>
         </div>
       `;
       renderAvatarPicker(document.getElementById('bp-avatars'), chosenAvatar, (av) => { chosenAvatar = av; });
       const nameEl = document.getElementById('bp-name');
       const errEl = document.getElementById('bp-entry-err');
 
-      async function attemptJoin(code, isCreator) {
+      async function attemptJoin(code, isCreator, isAuto = false) {
+        if (switchingRoom) return;
+        const cleanCode = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
         const name = nameEl.value.trim();
         if (!name) {
           errEl.textContent = i18n.t('invalidName');
+          errEl.style.color = 'var(--accent-red)';
           nameEl.focus();
           return;
         }
-        if (!code || code.length < 4) {
+        if (!cleanCode || cleanCode.length < 4) {
           errEl.textContent = i18n.t('invalidCode');
+          errEl.style.color = 'var(--accent-red)';
           return;
         }
-        window.BACHPANA_AUDIO.click();
+        if (!isAuto) window.BACHPANA_AUDIO.click();
         errEl.textContent = i18n.t('connecting');
         errEl.style.color = 'var(--blue-ink)';
+
+        // If joining manually on a game page, auto-redirect if this code belongs to another live game
+        if (!isCreator && !isAuto && typeof room.findRoomGame === 'function') {
+          const probe = await room.findRoomGame(cleanCode, 3500);
+          if (probe.ok && probe.game && probe.game.id !== gameMeta.id) {
+            switchingRoom = true;
+            room.saveProfile(name, chosenAvatar);
+            const targetName = i18n.pick(probe.game.name);
+            toast(
+              i18n.lang === 'hi'
+                ? `यह कोड "${targetName}" का है — सही गेम में ले जा रहे हैं...`
+                : `Yeh code "${targetName}" ka hai — sahi game mein le ja rahe hain...`,
+              'info',
+              2200
+            );
+            setTimeout(() => {
+              window.location.href = `${probe.game.path}?room=${encodeURIComponent(probe.code)}&auto=1`;
+            }, 650);
+            return;
+          }
+        }
+
         const res = await room.joinRoom({
-          code,
+          code: cleanCode,
           gameId: gameMeta.id,
           name,
           avatar: chosenAvatar,
@@ -281,8 +395,26 @@
               updateStartButton(room.getPlayers(), newHostId);
               if (onHostChange) onHostChange(newHostId, amNewHost);
             },
+            onGameSelect: (payload) => {
+              if (switchingRoom || payload.gameId === gameMeta.id) return;
+              switchingRoom = true;
+              removeModalById('bp-switch-modal');
+              const targetMeta = window.BACHPANA_CONFIG.GAMES.find((g) => g.id === payload.gameId);
+              const targetLabel = targetMeta ? i18n.pick(targetMeta.name) : (payload.gameName || 'Game');
+              toast(
+                i18n.lang === 'hi'
+                  ? `होस्ट ने गेम बदल दिया — "${targetLabel}" में जा रहे हैं...`
+                  : `Host ne game badal diya — "${targetLabel}" mein ja rahe hain...`,
+                'success',
+                2200
+              );
+              setTimeout(() => {
+                window.location.href = `${payload.gamePath}?room=${encodeURIComponent(room.getCode())}&auto=1`;
+              }, 850);
+            },
             onReaction: spawnFloatingReaction,
             onKicked: () => {
+              removeModalById('bp-switch-modal');
               toast(i18n.t('kickedMsg'), 'error', 4000);
               joined = false;
               showEntryScreen();
@@ -313,27 +445,29 @@
 
       const createBtn = document.getElementById('bp-create-btn');
       createBtn.addEventListener('click', () => {
-        attemptJoin(window.BACHPANA_DEVICE.randomCode(window.BACHPANA_CONFIG.ROOM_CODE_LEN), true);
+        attemptJoin(window.BACHPANA_DEVICE.randomCode(window.BACHPANA_CONFIG.ROOM_CODE_LEN), true, false);
       });
 
       const urlJoinBtn = document.getElementById('bp-join-url');
       if (urlJoinBtn) {
-        urlJoinBtn.addEventListener('click', () => attemptJoin(urlRoom, false));
+        urlJoinBtn.addEventListener('click', () => attemptJoin(urlRoom, false, false));
       }
       const joinBtn = document.getElementById('bp-join-btn');
       const codeInput = document.getElementById('bp-code-input');
       if (joinBtn && codeInput) {
-        joinBtn.addEventListener('click', () => attemptJoin(codeInput.value.trim(), false));
+        joinBtn.addEventListener('click', () => attemptJoin(codeInput.value.trim(), false, false));
         codeInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') attemptJoin(codeInput.value.trim(), false);
+          if (e.key === 'Enter') attemptJoin(codeInput.value.trim(), false, false);
         });
       }
       nameEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
-          if (urlRoom) attemptJoin(urlRoom, false);
+          if (urlRoom) attemptJoin(urlRoom, false, false);
           else createBtn.click();
         }
       });
+
+      return attemptJoin;
     }
 
     function updateStartButton(players, hostId) {
@@ -368,7 +502,7 @@
             <div class="room-code-pill">
               <span>${esc(i18n.t('roomCodeLabel'))}</span>
               <span class="room-code-val" id="bp-code-val">${esc(code)}</span>
-              <button type="button" id="bp-copy-code" class="btn btn-sm" aria-label="Copy code">📋</button>
+              <button type="button" id="bp-copy-code" class="btn btn-sm btn-copy-code" aria-label="Copy code">📋</button>
             </div>
             <span id="bp-conn-status" class="chip chip-green">🟢 ${esc(i18n.t('connected'))}</span>
           </div>
@@ -378,15 +512,15 @@
         <div id="bp-play-area">
           <div class="lobby-layout anim-fade-up">
             <div class="paper-card">
-              <h2 style="font-family:var(--font-display);margin:0 0 6px;color:var(--blue-ink);">
+              <h2 class="lobby-title">
                 ${esc(i18n.pick(gameMeta.name))}
               </h2>
-              <p style="margin:0 0 12px;color:var(--ink-muted);">${esc(i18n.pick(gameMeta.desc))}</p>
+              <p class="lobby-desc">${esc(i18n.pick(gameMeta.desc))}</p>
               <div class="flex flex-wrap gap-1 mb-2">
-                <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">📲 ${esc(i18n.t('shareWa'))}</a>
-                <button type="button" id="bp-copy-link" class="btn btn-yellow">🔗 ${esc(i18n.t('copyLink'))}</button>
+                <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">${esc(i18n.t('shareWa'))}</a>
+                <button type="button" id="bp-copy-link" class="btn btn-yellow">${esc(i18n.t('copyLink'))}</button>
               </div>
-              <h3 style="margin:12px 0 6px;font-family:var(--font-display);">
+              <h3 class="lobby-subtitle">
                 ${esc(i18n.t('onlinePlayers'))} (${gameMeta.minPlayers}–${gameMeta.maxPlayers})
               </h3>
               <div id="bp-lobby-players" class="players-list"></div>
@@ -395,14 +529,14 @@
             <div class="paper-card">
               <div id="bp-extra-settings">${extraSettingsHtml ? extraSettingsHtml() : ''}</div>
               <button type="button" id="bp-start-btn" class="btn btn-green btn-lg mt-2" disabled>
-                🚀 ${esc(i18n.t('startGame'))}
+                ${esc(i18n.t('startGame'))} →
               </button>
-              <p id="bp-start-hint" class="mt-1 text-center" style="font-weight:700;color:var(--ink-muted);"></p>
-              <div id="bp-switch-wrap" class="mt-3 hidden" style="border-top:2px dashed var(--blue-line);padding-top:12px;">
-                <label style="font-weight:800;">${esc(i18n.t('switchGame'))}:</label>
+              <p id="bp-start-hint" class="mt-1 text-center lobby-hint"></p>
+              <div id="bp-switch-wrap" class="mt-3 hidden switch-game-wrap">
+                <label class="field-label">${esc(i18n.t('switchGame'))}:</label>
                 <div class="flex flex-wrap gap-1 mt-1">
                   ${otherGames.map((g) => `
-                    <button type="button" class="btn btn-sm" data-switch-id="${g.id}" data-switch-path="${g.path}">
+                    <button type="button" class="btn btn-sm switch-game-btn" data-switch-id="${g.id}" data-switch-path="${g.path}">
                       ${esc(i18n.pick(g.name))}
                     </button>
                   `).join('')}
@@ -425,6 +559,7 @@
       });
       document.getElementById('bp-leave-btn').addEventListener('click', async () => {
         window.BACHPANA_AUDIO.click();
+        removeModalById('bp-switch-modal');
         await room.leaveRoom();
         joined = false;
         showEntryScreen();
@@ -436,7 +571,25 @@
       root.querySelectorAll('[data-switch-id]').forEach((btn) => {
         btn.addEventListener('click', () => {
           window.BACHPANA_AUDIO.click();
-          room.switchGame(btn.getAttribute('data-switch-id'), btn.getAttribute('data-switch-path'));
+          const targetId = btn.getAttribute('data-switch-id');
+          const targetPath = btn.getAttribute('data-switch-path');
+          const targetMeta = window.BACHPANA_CONFIG.GAMES.find((g) => g.id === targetId);
+          const targetName = targetMeta ? i18n.pick(targetMeta.name) : btn.textContent.trim();
+          showSwitchConfirmModal({
+            targetName,
+            roomCode: code,
+            onConfirm: async () => {
+              const ok = await room.switchGame(targetId, targetPath, targetName);
+              if (!ok) {
+                toast(
+                  i18n.lang === 'hi'
+                    ? 'सिर्फ़ होस्ट गेम बदल सकता है।'
+                    : 'Sirf host game badal sakta hai.',
+                  'error'
+                );
+              }
+            }
+          });
         });
       });
 
@@ -458,8 +611,8 @@
         : `🏆 Bachpana.in (${i18n.pick(gameMeta.name)}) mein ${top ? top.name : ''} winner raha (${top ? top.score : 0} pts)! Tum bhi khelo: ${window.BACHPANA_CONFIG.SITE_URL}${gameMeta.path}`;
 
       playArea.innerHTML = `
-        <div class="paper-card anim-pop" style="max-width:680px;margin:0 auto;text-align:center;">
-          <h2 style="font-family:var(--font-display);margin:0;color:var(--blue-ink);">🏆 ${esc(i18n.t('winnerTitle'))}</h2>
+        <div class="paper-card anim-pop winner-card">
+          <h2 class="lobby-title">🏆 ${esc(i18n.t('winnerTitle'))}</h2>
           <canvas id="bp-winner-canvas" class="share-preview-canvas"></canvas>
           <table class="score-table">
             <thead>
@@ -476,9 +629,9 @@
             </tbody>
           </table>
           <div class="flex flex-wrap justify-center gap-1 mt-2">
-            <button type="button" id="bp-dl-card" class="btn btn-yellow">🖼️ ${esc(i18n.t('downloadCard'))}</button>
-            <a href="https://wa.me/?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-whatsapp">📲 ${esc(i18n.t('shareScoreWa'))}</a>
-            ${room.isHost() && onReplay ? `<button type="button" id="bp-replay-btn" class="btn btn-green">🔁 ${esc(i18n.t('playAgain'))}</button>` : ''}
+            <button type="button" id="bp-dl-card" class="btn btn-yellow">${esc(i18n.t('downloadCard'))}</button>
+            <a href="https://wa.me/?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn-whatsapp">${esc(i18n.t('shareScoreWa'))}</a>
+            ${room.isHost() && onReplay ? `<button type="button" id="bp-replay-btn" class="btn btn-green">${esc(i18n.t('playAgain'))}</button>` : ''}
             <button type="button" id="bp-back-lobby" class="btn">${esc(i18n.t('lobbyReturn'))}</button>
           </div>
         </div>
@@ -516,7 +669,12 @@
       }
     });
 
-    showEntryScreen();
+    const attemptJoinFn = showEntryScreen();
+
+    // Seamlessly reconnect into switched game when arriving via ?room=CODE&auto=1
+    if (isAutoSwitch && urlRoom && saved.name && window.isSupabaseConfigured() && typeof attemptJoinFn === 'function') {
+      setTimeout(() => { attemptJoinFn(urlRoom, false, true); }, 60);
+    }
 
     return {
       getPlayArea: () => document.getElementById('bp-play-area'),
