@@ -3,63 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>नाम-जगह-जानवर-चीज़ ऑनलाइन — बचपना.इन</title>
-  <meta name="description" content="दोस्तों के साथ हिंदी और अंग्रेज़ी अक्षर पर नाम-जगह-जानवर-चीज़ (Name Place Animal Thing) लाइव खेलें। देसी कार्टून, फ़िल्म और स्ट्रीट फ़ूड पैक सहित।" />
-  <link rel="canonical" href="https://bachpana.in/games/naam-jagah.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="नाम-जगह-जानवर-चीज़ ऑनलाइन — बचपना.इन" />
-  <meta property="og:description" content="दोस्तों के साथ हिंदी और अंग्रेज़ी अक्षर पर नाम-जगह-जानवर-चीज़ (Name Place Animal Thing) लाइव खेलें। देसी कार्टून, फ़िल्म और स्ट्रीट फ़ूड पैक सहित।" />
-  <meta property="og:image" content="https://bachpana.in/assets/images/og-cover.jpg" />
-  <meta name="theme-color" content="#1e4d8c" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>नाम-जगह-जानवर-चीज़ — बचपन</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/theme.css" />
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/games/naam-jagah.css" />
 </head>
 <body class="notebook-bg">
-  <div class="binder-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <header id="site-header" class="site-header"></header>
-
-  <main class="page-wrap container game-shell">
-    <div id="game-app"></div>
-
-    <section class="rules-box">
-      <h3 data-i18n="rulesTitle">खेल के नियम</h3>
-      
-          <ul>
-            <li><strong>खिलाड़ी:</strong> 2 से 10 खिलाड़ी। हर राउंड में एक अक्षर घूमेगा।</li>
-            <li><strong>लिखना और STOP:</strong> तय समय में हर कैटेगरी भरो। सबसे पहले भर लेने पर <strong>STOP</strong> दबाकर बाक़ी सबके लिए आख़िरी 5 सेकंड का टाइमर चालू करें।</li>
-            <li><strong>वोटिंग नियम:</strong> सब मिलकर हर जवाब पर सही (👍) या ग़लत (👎) वोट करते हैं (बराबरी होने पर जवाब मान्य रहता है)।</li>
-            <li><strong>पॉइंट्स:</strong> सबसे अलग सही जवाब = <strong>10 पॉइंट्स</strong>, एक जैसा सही जवाब = <strong>5 पॉइंट्स</strong>, खाली या ग़लत = 0।</li>
-          </ul>
-        
-    </section>
-  </main>
-
-  
+  <main class="page-wrap container game-shell"><div id="game-app"></div></main>
   <footer class="site-footer container">
     <div class="footer-links">
       <a href="/pages/about.html" data-i18n="about">हमारे बारे में</a>
       <a href="/pages/privacy.html" data-i18n="privacy">गोपनीयता नीति</a>
-      <a href="/pages/contact.html" data-i18n="contact">संपर्क करें</a>
+      <a href="/pages/contact.html" data-i18n="contact">संपर्क</a>
     </div>
-    <p data-i18n="footerNote" style="margin:0;">बचपना.इन — दोस्तों और परिवार के साथ पुरानी यादें ताज़ा करने के लिए बनाया गया।</p>
+    <p data-i18n="footerNote" style="margin:0;">बचपन — दोस्तों संग पुरानी यादों का अड्डा</p>
   </footer>
-
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/js/config.js"></script>
+  <script src="/js/games-registry.js"></script>
   <script src="/js/i18n.js"></script>
   <script src="/js/audio.js"></script>
   <script src="/js/device.js"></script>
   <script src="/js/room.js"></script>
   <script src="/js/share-card.js"></script>
   <script src="/js/ui.js"></script>
+  
   <script src="/js/games/naam-jagah.js"></script>
 </body>
 </html>

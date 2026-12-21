@@ -122,7 +122,7 @@
     header.innerHTML = `
       <div class="container header-inner">
         <a href="/" class="brand-title">
-          <span class="brand-badge">ब</span>
+          <img src="/assets/images/logo.svg" alt="बचपन" class="brand-logo-img" />
           <span data-i18n="brand">${esc(i18n.t('brand'))}</span>
         </a>
         <div class="header-controls">

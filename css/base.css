@@ -1,107 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap');
 
 :root {
-  --paper: #fcfaf5;
-  --paper-alt: #f4f1ea;
-  --ink: #0f172a;
-  --ink-muted: #526277;
-  --blue-ink: #1d4b8f;
-  --blue-ink-hover: #163a70;
-  --blue-soft: #eef4fc;
-  --blue-line: rgba(59, 130, 246, 0.11);
-  --red-margin: rgba(220, 88, 88, 0.24);
-  --accent-yellow: #facc15;
-  --accent-amber: #d97706;
-  --accent-green: #16a34a;
-  --accent-red: #dc2626;
-  --accent-pink: #db2777;
+  --paper: #fdfbf7;
+  --paper-alt: #f4efe6;
+  --ink: #132238;
+  --ink-muted: #52637a;
+  --blue-ink: #1b4b9c;
+  --blue-ink-hover: #143a7a;
+  --blue-soft: #ecf3fd;
+  --gold: #facc15;
+  --gold-dark: #ca8a04;
+  --green: #15803d;
+  --red: #dc2626;
   --card-bg: #ffffff;
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-ink: #c6d2e1;
-  --shadow-ink-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-ink: 0 10px 26px -10px rgba(15, 23, 42, 0.1), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-ink-lg: 0 20px 40px -14px rgba(15, 23, 42, 0.16), 0 6px 16px -4px rgba(15, 23, 42, 0.06);
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --font-display: 'Poppins', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Noto Sans Devanagari', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --header-h: 64px;
+  --border-subtle: rgba(19, 34, 56, 0.09);
+  --shadow-sm: 0 2px 8px rgba(19, 34, 56, 0.05);
+  --shadow-md: 0 12px 30px -10px rgba(19, 34, 56, 0.12), 0 3px 8px rgba(19, 34, 56, 0.04);
+  --shadow-lg: 0 22px 44px -14px rgba(19, 34, 56, 0.18), 0 6px 16px rgba(19, 34, 56, 0.06);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  /* Natural Devanagari pairing for Windows & Mobile */
+  --font-display: 'Baloo 2', 'Hind', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-body: 'Hind', 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-tap-highlight-color: transparent;
-}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
 body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background-color: var(--paper);
-  line-height: 1.62;
+  background: radial-gradient(circle at 12% 8%, #e8f3ff 0%, #fdfbf7 46%, #fff8eb 100%);
+  line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-img, svg {
-  max-width: 100%;
-  display: block;
-}
+img, svg { max-width: 100%; display: block; }
+button, input, textarea, select { font-family: inherit; font-size: 16px; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--blue-ink); }
+:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
 
-button, input, textarea, select {
-  font-family: inherit;
-  font-size: 16px; /* Prevents iOS Safari auto-zoom */
-  color: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: var(--blue-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--blue-ink);
-  outline-offset: 2px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.container {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding: 0 28px;
-  }
-}
-
-.hidden {
-  display: none !important;
-}
-
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 768px) { .container { padding: 0 28px; } }
+.hidden { display: none !important; }
 .text-center { text-align: center; }
 .mt-1 { margin-top: 8px; }
 .mt-2 { margin-top: 16px; }
@@ -115,13 +63,3 @@ a {
 .justify-center { justify-content: center; }
 .gap-1 { gap: 8px; }
 .gap-2 { gap: 14px; }
-
-/* Respect accessibility motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
