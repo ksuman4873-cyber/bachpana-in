@@ -1,46 +1,53 @@
-/**
- * बचपना.इन — v2 Games Registry Addon
- * Registers Atlas-Stop & Antakshari-Quiz into BACHPANA_CONFIG.GAMES
- * WITHOUT modifying js/config.js (so Supabase keys stay untouched!).
- */
 (function () {
   const cfg = window.BACHPANA_CONFIG;
   if (!cfg || !Array.isArray(cfg.GAMES)) return;
 
+  const posters = {
+    'raja-mantri': '/assets/images/raja-mantri.jpg',
+    'hand-cricket': '/assets/images/hand-cricket.jpg',
+    'naam-jagah': '/assets/images/naam-jagah.jpg',
+    'kissa': '/assets/images/kissa.jpg',
+    'chidiya-ud': '/assets/images/chidiya-ud.jpg'
+  };
+  cfg.GAMES.forEach((g) => {
+    if (posters[g.id]) g.image = posters[g.id];
+  });
+
+  // Replace atlas-stop with botal-ghumao (Spin-the-Bottle Q&A)
+  cfg.GAMES = cfg.GAMES.filter((g) => g.id !== 'atlas-stop');
+
   const extraGames = [
     {
-      id: 'atlas-stop',
-      path: '/games/atlas-stop.html',
-      image: '/assets/images/atlas-stop.svg',
+      id: 'botal-ghumao',
+      path: '/games/botal-ghumao.html',
+      image: '/assets/images/botal-ghumao.jpg',
       minPlayers: 2,
-      maxPlayers: 10,
+      maxPlayers: 12,
       chipColor: 'chip-blue',
-      name: { hi: 'एटलस-स्टॉप!', hl: 'Atlas-Stop!' },
+      name: { hi: 'बोतल घुमाओ', hl: 'Botal Ghumao' },
       desc: {
-        hi: 'घूमते अक्षर पर जगह, जानवर, चीज़ और नाम लिखो — तेज़ STOP और लाइव वोटिंग!',
-        hl: 'Ghoomte akshar par Jagah, Janwar, Cheez aur Naam likho — tez STOP aur live voting!'
+        hi: 'बोतल जिसका नाम चुने, सवाल सब पूछें और जवाब सिर्फ़ वही दे!',
+        hl: 'Botal jiska naam chune, sawaal sab poochein aur jawab sirf wahi de!'
       },
-      tag: { hi: 'नया • कॉपी बैटल', hl: 'New • Copy Battle' }
+      tag: { hi: 'नया • सवाल-जवाब', hl: 'New • Q&A' }
     },
     {
       id: 'antakshari-quiz',
       path: '/games/antakshari-quiz.html',
-      image: '/assets/images/antakshari-quiz.svg',
+      image: '/assets/images/antakshari-quiz.jpg',
       minPlayers: 2,
       maxPlayers: 12,
       chipColor: 'chip-yellow',
       name: { hi: 'अंताक्षरी-क्विज़', hl: 'Antakshari-Quiz' },
       desc: {
-        hi: 'बज़र दबाओ और दिए गए अक्षर से बॉलीवुड गाना बताओ — दोस्तों संग लाइव धमाल!',
-        hl: 'Buzzer dabao aur diye gaye akshar se Bollywood gaana batao — doston sang live dhamaal!'
+        hi: 'बज़र दबाओ और दिए गए अक्षर से गाना बताओ!',
+        hl: 'Buzzer dabao aur diye gaye akshar se gaana batao!'
       },
-      tag: { hi: 'नया • म्यूज़िक बज़र', hl: 'New • Music Buzzer' }
+      tag: { hi: 'म्यूज़िक बज़र', hl: 'Music Buzzer' }
     }
   ];
 
   extraGames.forEach((g) => {
-    if (!cfg.GAMES.some((x) => x.id === g.id)) {
-      cfg.GAMES.push(g);
-    }
+    if (!cfg.GAMES.some((x) => x.id === g.id)) cfg.GAMES.push(g);
   });
 })();

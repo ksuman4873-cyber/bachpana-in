@@ -1,14 +1,5 @@
-body.notebook-bg {
-  position: relative;
-}
-
-.page-wrap {
-  position: relative;
-  z-index: 1;
-  padding-bottom: 110px;
-}
-
-/* Hide old heavy notebook lines/holes for cleaner premium look */
+body.notebook-bg { position: relative; }
+.page-wrap { position: relative; z-index: 1; padding-bottom: 110px; }
 .binder-holes { display: none !important; }
 
 .paper-card {
@@ -18,60 +9,52 @@ body.notebook-bg {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   padding: 20px;
-  transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease, border-color 0.2s ease;
+  transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
 }
-
-@media (min-width: 768px) {
-  .paper-card { padding: 24px; }
-}
+@media (min-width: 768px) { .paper-card { padding: 24px; } }
 
 .brand-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.3rem, 2.8vw, 1.6rem);
+  font-size: clamp(1.3rem, 2.8vw, 1.62rem);
   color: var(--ink);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  letter-spacing: 0.01em;
 }
-
 .brand-logo-img {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 40px; height: 40px; border-radius: 12px;
   box-shadow: 0 4px 14px rgba(27, 75, 156, 0.28);
-  transition: transform 0.35s cubic-bezier(.22,1,.36,1);
-  animation: logoFloat 4s ease-in-out infinite;
+  animation: bpFloat 3.8s ease-in-out infinite;
+  transition: transform 0.3s ease;
 }
+.brand-title:hover .brand-logo-img { transform: scale(1.1) rotate(-5deg); }
 
-.brand-title:hover .brand-logo-img {
-  transform: scale(1.08) rotate(-4deg);
-}
-
-@keyframes logoFloat {
+@keyframes bpFloat {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-2.5px); }
+  50% { transform: translateY(-3px); }
 }
-
-@keyframes pageFadeUp {
+@keyframes bpFadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
-@keyframes gentlePop {
+@keyframes bpPop {
   0% { transform: scale(0.94); opacity: 0; }
   65% { transform: scale(1.02); opacity: 1; }
   100% { transform: scale(1); }
 }
-
-@keyframes floatEmoji {
-  0% { transform: translateY(0) scale(0.8); opacity: 0; }
-  15% { opacity: 1; transform: translateY(-26px) scale(1.1); }
-  85% { opacity: 0.96; }
+@keyframes bpFloatEmoji {
+  0% { transform: translateY(0) scale(0.82); opacity: 0; }
+  15% { opacity: 1; transform: translateY(-24px) scale(1.08); }
   100% { transform: translateY(-220px) scale(1); opacity: 0; }
 }
+@keyframes bpBottleSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(540deg) scale(1.08); }
+  100% { transform: rotate(1080deg) scale(1); }
+}
 
-.anim-fade-up { animation: pageFadeUp 0.38s cubic-bezier(.22,1,.36,1) both; }
-.anim-pop { animation: gentlePop 0.28s cubic-bezier(.22,1,.36,1) both; }
+.anim-fade-up { animation: bpFadeUp 0.36s cubic-bezier(.22,1,.36,1) both; }
+.anim-pop { animation: bpPop 0.28s cubic-bezier(.22,1,.36,1) both; }
+.bottle-spin-anim { animation: bpBottleSpin 1.3s cubic-bezier(.22,1,.36,1); }

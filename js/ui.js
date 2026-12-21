@@ -114,6 +114,56 @@
     });
   }
 
+
+  const GAME_RULES = {
+    'raja-mantri': {
+      hi: ['4–6 खिलाड़ी पर्ची खोलें।', 'मंत्री चोर को पहचाने।', 'सही पकड़ पर +800, चूकने पर चोर को पॉइंट्स।'],
+      hl: ['4–6 khiladi parchi kholein.', 'Mantri chor ko pehchane.', 'Sahi pakad par +800, chookne par chor ko points.']
+    },
+    'naam-jagah': {
+      hi: ['अक्षर से Name, Place, Animal, Thing लिखें।', 'STOP दबाते ही राउंड लॉक।', 'वोटिंग से स्कोर जुड़ता है।'],
+      hl: ['Akshar se Name, Place, Animal, Thing likhein.', 'STOP dabate hi round lock.', 'Voting se score judta hai.']
+    },
+    'kissa': {
+      hi: ['सवाल संख्या (10/20/50/कस्टम) चुनें।', 'अपना किस्सा भी जोड़ सकते हैं।', 'अंदाज़ा लगाकर वोट करें।'],
+      hl: ['Sawaal count (10/20/50/custom) chunein.', 'Apna kissa bhi jod sakte hain.', 'Andaaza lagakar vote karein.']
+    },
+    'chidiya-ud': {
+      hi: ['उड़ने वाली चीज़ आते ही हाथ उठाएँ।', 'गलत चीज़ पर आउट।', 'तेज़ रिफ़्लेक्स पर बोनस।'],
+      hl: ['Udne wali cheez aate hi haath uthayein.', 'Galat cheez par out.', 'Tez reflex par bonus.']
+    },
+    'hand-cricket': {
+      hi: ['1–6 में से नंबर लॉक करें।', 'नंबर सेम होने पर विकेट।', 'सबसे ज़्यादा रन वाला विजेता।'],
+      hl: ['1–6 mein se number lock karein.', 'Number same hone par wicket.', 'Sabse zyada run wala winner.']
+    },
+    'botal-ghumao': {
+      hi: ['बोतल जिसका नाम चुने, वही जवाब दे।', 'सवाल कोई भी पूछ सकता है।', 'होस्ट +10 पॉइंट दे सकता है।'],
+      hl: ['Botal jiska naam chune, wahi jawab de.', 'Sawaal koi bhi pooch sakta hai.', 'Host +10 points de sakta hai.']
+    },
+    'antakshari-quiz': {
+      hi: ['अक्षर देखकर सबसे पहले बज़र दबाएँ।', 'गाना लिखें या हिंट चुनें।', 'होस्ट +10 पॉइंट दे।'],
+      hl: ['Akshar dekhkar sabse pehle buzzer dabayein.', 'Gaana likhein ya hint chunein.', 'Host +10 points de.']
+    }
+  };
+  function openRulesModal(gameId, title) {
+    removeModalById('bp-rules-modal');
+    const lang = window.BACHPANA_I18N.lang;
+    const r = GAME_RULES[gameId] || { hi: ['मज़े से खेलें!'], hl: ['Maze se khelein!'] };
+    const lines = r[lang] || r.hi;
+    const backdrop = document.createElement('div');
+    backdrop.id = 'bp-rules-modal';
+    backdrop.className = 'rules-modal-backdrop';
+    backdrop.innerHTML = `<div class="paper-card rules-modal-card anim-pop">
+      <h3 class="lobby-title">📖 ${esc(title)} — ${esc(window.BACHPANA_I18N.t('rulesTitle'))}</h3>
+      <ul style="padding-left:20px;margin:12px 0;">${lines.map((l) => `<li style="margin-bottom:6px;">${esc(l)}</li>`).join('')}</ul>
+      <button type="button" id="bp-rules-close" class="btn btn-primary btn-sm">${esc(window.BACHPANA_I18N.t('closeBtn'))}</button>
+    </div>`;
+    document.body.appendChild(backdrop);
+    const close = () => backdrop.remove();
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+    document.getElementById('bp-rules-close').addEventListener('click', close);
+  }
+
   function renderHeader(activeHome = false) {
     const header = document.getElementById('site-header');
     if (!header) return;
@@ -506,7 +556,7 @@
             </div>
             <span id="bp-conn-status" class="chip chip-green">🟢 ${esc(i18n.t('connected'))}</span>
           </div>
-          <button type="button" id="bp-leave-btn" class="btn btn-sm btn-danger">${esc(i18n.t('leaveRoom'))}</button>
+          <div class="flex gap-1"><button type="button" id="bp-rules-btn" class="btn btn-sm">📖 ${esc(i18n.t('rulesBtn'))}</button><button type="button" id="bp-leave-btn" class="btn btn-sm btn-danger">${esc(i18n.t('leaveRoom'))}</button></div>
         </div>
 
         <div id="bp-play-area">
@@ -557,6 +607,7 @@
         await window.BACHPANA_DEVICE.copyText(room.getJoinUrl(gameMeta.path, code));
         toast(i18n.t('linkCopied'), 'success');
       });
+      const rBtn = document.getElementById('bp-rules-btn'); if (rBtn) rBtn.addEventListener('click', () => openRulesModal(gameMeta.id, i18n.pick(gameMeta.name)));
       document.getElementById('bp-leave-btn').addEventListener('click', async () => {
         window.BACHPANA_AUDIO.click();
         removeModalById('bp-switch-modal');

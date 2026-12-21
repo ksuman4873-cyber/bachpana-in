@@ -2,25 +2,18 @@
 
 :root {
   --paper: #fdfbf7;
-  --paper-alt: #f4efe6;
   --ink: #132238;
   --ink-muted: #52637a;
   --blue-ink: #1b4b9c;
-  --blue-ink-hover: #143a7a;
   --blue-soft: #ecf3fd;
   --gold: #facc15;
-  --gold-dark: #ca8a04;
   --green: #15803d;
   --red: #dc2626;
-  --card-bg: #ffffff;
   --border-subtle: rgba(19, 34, 56, 0.09);
   --shadow-sm: 0 2px 8px rgba(19, 34, 56, 0.05);
-  --shadow-md: 0 12px 30px -10px rgba(19, 34, 56, 0.12), 0 3px 8px rgba(19, 34, 56, 0.04);
-  --shadow-lg: 0 22px 44px -14px rgba(19, 34, 56, 0.18), 0 6px 16px rgba(19, 34, 56, 0.06);
-  --radius-sm: 12px;
+  --shadow-md: 0 12px 30px -10px rgba(19, 34, 56, 0.12);
+  --shadow-lg: 0 22px 44px -14px rgba(19, 34, 56, 0.18);
   --radius-md: 18px;
-  --radius-lg: 24px;
-  /* Natural Devanagari pairing for Windows & Mobile */
   --font-display: 'Baloo 2', 'Hind', 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-body: 'Hind', 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
 }
@@ -38,16 +31,14 @@ body {
   overflow-x: hidden;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 img, svg { max-width: 100%; display: block; }
 button, input, textarea, select { font-family: inherit; font-size: 16px; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--blue-ink); }
-:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
 
-.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 768px) { .container { padding: 0 28px; } }
 .hidden { display: none !important; }
 .text-center { text-align: center; }
