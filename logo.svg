@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f2963"/>
+    </linearGradient>
+    <linearGradient id="bpGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="184" height="184" rx="44" fill="url(#bpBg)" stroke="#facc15" stroke-width="5"/>
+  <path d="M68 62 L76 38 L100 52 L124 38 L132 62 Z" fill="url(#bpGold)" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="76" cy="36" r="4" fill="#fef9c3"/>
+  <circle cx="100" cy="49" r="4" fill="#fef9c3"/>
+  <circle cx="124" cy="36" r="4" fill="#fef9c3"/>
+  <text x="100" y="138" text-anchor="middle" font-family="'Baloo 2','Hind',sans-serif" font-size="96" font-weight="800" fill="url(#bpGold)">ब</text>
+  <path d="M58 158 Q100 176 140 148" fill="none" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="140,148 152,134 158,150 146,160" fill="#f97316" stroke="#fff" stroke-width="1.5"/>
+</svg>

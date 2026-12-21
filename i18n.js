@@ -1,0 +1,170 @@
+(function () {
+  const KEY = 'bachpana_lang';
+  const DICT = {
+    hi: {
+      brand: 'बचपना',
+      heroTitle: 'रूम बनाओ, दोस्त बुलाओ!',
+      heroSub: 'बिना लॉगिन • मोबाइल और लैपटॉप पर लाइव',
+      yourName: 'आपका नाम',
+      namePlaceholder: 'जैसे: अमन, प्रिया...',
+      pickAvatar: 'अवतार चुनें',
+      createRoom: 'नया रूम बनाएँ',
+      joinRoom: 'जुड़ें',
+      roomCodePh: 'कोड',
+      roomCodeLabel: 'रूम कोड',
+      roomAutoHint: 'कोड जिस गेम का होगा, वही खुलेगा।',
+      copyLink: 'लिंक कॉपी',
+      shareWa: 'WhatsApp बुलाएँ',
+      linkCopied: 'कॉपी हो गया!',
+      codeCopied: 'कोड कॉपी हो गया!',
+      waitingPlayers: 'दोस्तों का इंतज़ार...',
+      onlinePlayers: 'खिलाड़ी',
+      hostBadge: 'होस्ट',
+      youBadge: 'आप',
+      kickBtn: 'हटाएँ',
+      startGame: 'शुरू करें',
+      needMorePlayers: 'कम से कम {n} खिलाड़ी चाहिए ({c})',
+      hostOnlyStart: 'होस्ट का इंतज़ार...',
+      switchGame: 'दूसरा गेम चुनें',
+      backHome: '← होम',
+      rulesBtn: 'नियम',
+      rulesTitle: 'खेल के नियम',
+      closeBtn: 'बंद करें',
+      soundOn: 'आवाज़ चालू',
+      soundOff: 'आवाज़ बंद',
+      leaveRoom: 'बाहर जाएँ',
+      connecting: 'जुड़ रहे हैं...',
+      connected: 'लाइव',
+      disconnected: 'दोबारा जुड़ रहे हैं...',
+      invalidCode: 'सही कोड डालें।',
+      invalidName: 'नाम लिखें।',
+      kickedMsg: 'होस्ट ने हटा दिया।',
+      setupTitle: 'Supabase सेटअप बाकी है',
+      setupBody: '<code>js/config.js</code> में URL और Key डालें।',
+      sdkMissing: 'रीफ़्रेश करें।',
+      playNow: 'खेलें →',
+      playersRange: '{min}–{max} खिलाड़ी',
+      how1Title: 'गेम चुनें',
+      about: 'हमारे बारे में',
+      privacy: 'गोपनीयता',
+      contact: 'संपर्क',
+      footerNote: 'बचपना • दोस्तों संग लाइव खेल',
+      winnerTitle: 'विजेता',
+      downloadCard: 'कार्ड डाउनलोड',
+      shareScoreWa: 'WhatsApp शेयर',
+      playAgain: 'फिर से खेलें',
+      lobbyReturn: 'लॉबी',
+      rankLabel: 'रैंक',
+      playerLabel: 'खिलाड़ी',
+      scoreLabel: 'पॉइंट्स',
+      customQTitle: 'अपना सवाल जोड़ें',
+      customQPh: 'अपना सवाल लिखें...',
+      customQAdd: 'जोड़ें',
+      customQCount: 'कस्टम सवाल: {n}',
+      spinBottle: 'बोतल घुमाएँ',
+      askQuestion: 'सवाल पूछें',
+      questionPh: 'कोई भी सवाल टाइप करें...',
+      answerPh: 'सिर्फ़ चुने गए खिलाड़ी का जवाब...',
+      sendAnswer: 'जवाब भेजें',
+      buzzerBtn: 'बज़र दबाएँ!',
+      songInputPh: 'गाना लिखें...',
+      givePoint: '+10',
+      nextRound: 'अगला राउंड'
+    },
+    hl: {
+      brand: 'Bachpana',
+      heroTitle: 'Room banao, dost bulao!',
+      heroSub: 'Bina login • Mobile aur Laptop par live',
+      yourName: 'Aapka Naam',
+      namePlaceholder: 'Jaise: Aman, Priya...',
+      pickAvatar: 'Avatar chunein',
+      createRoom: 'Naya Room Banayein',
+      joinRoom: 'Judein',
+      roomCodePh: 'Code',
+      roomCodeLabel: 'Room Code',
+      roomAutoHint: 'Code jis game ka hoga, wahi khulega.',
+      copyLink: 'Link Copy',
+      shareWa: 'WhatsApp Bulayein',
+      linkCopied: 'Copy ho gaya!',
+      codeCopied: 'Code copy ho gaya!',
+      waitingPlayers: 'Doston ka intezaar...',
+      onlinePlayers: 'Khiladi',
+      hostBadge: 'Host',
+      youBadge: 'Aap',
+      kickBtn: 'Hatayein',
+      startGame: 'Shuru Karein',
+      needMorePlayers: 'Kam se kam {n} khiladi chahiye ({c})',
+      hostOnlyStart: 'Host ka intezaar...',
+      switchGame: 'Dusra Game Chunein',
+      backHome: '← Home',
+      rulesBtn: 'Rules',
+      rulesTitle: 'Game Rules',
+      closeBtn: 'Close',
+      soundOn: 'Sound On',
+      soundOff: 'Sound Off',
+      leaveRoom: 'Bahar Jayein',
+      connecting: 'Jud rahe hain...',
+      connected: 'Live',
+      disconnected: 'Dobara jud rahe hain...',
+      invalidCode: 'Sahi code daalein.',
+      invalidName: 'Naam likhein.',
+      kickedMsg: 'Host ne hata diya.',
+      setupTitle: 'Supabase setup baaki hai',
+      setupBody: '<code>js/config.js</code> mein URL aur Key daalein.',
+      sdkMissing: 'Refresh karein.',
+      playNow: 'Khelein →',
+      playersRange: '{min}–{max} khiladi',
+      how1Title: 'Game Chunein',
+      about: 'About',
+      privacy: 'Privacy',
+      contact: 'Contact',
+      footerNote: 'Bachpana • Doston sang live khel',
+      winnerTitle: 'Winner',
+      downloadCard: 'Card Download',
+      shareScoreWa: 'WhatsApp Share',
+      playAgain: 'Phir Se Khelein',
+      lobbyReturn: 'Lobby',
+      rankLabel: 'Rank',
+      playerLabel: 'Khiladi',
+      scoreLabel: 'Points',
+      customQTitle: 'Apna Sawal Jodein',
+      customQPh: 'Apna sawal likhein...',
+      customQAdd: 'Jodein',
+      customQCount: 'Custom sawal: {n}',
+      spinBottle: 'Botal Ghumayein',
+      askQuestion: 'Sawal Poochein',
+      questionPh: 'Koi bhi sawaal type karein...',
+      answerPh: 'Sirf chune gaye khiladi ka jawab...',
+      sendAnswer: 'Jawab Bhejein',
+      buzzerBtn: 'Buzzer Dabayein!',
+      songInputPh: 'Gaana likhein...',
+      givePoint: '+10',
+      nextRound: 'Agla Round'
+    }
+  };
+  let current = localStorage.getItem(KEY) === 'hl' ? 'hl' : 'hi';
+  const listeners = new Set();
+  function t(key, vars) {
+    let str = (DICT[current] && DICT[current][key]) || DICT.hi[key] || key;
+    if (vars) Object.keys(vars).forEach((k) => { str = str.replace(new RegExp('\{' + k + '\}', 'g'), vars[k]); });
+    return str;
+  }
+  function applyDom() {
+    document.documentElement.lang = current === 'hi' ? 'hi' : 'hi-Latn';
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+    document.querySelectorAll('.lang-toggle button').forEach((btn) => { btn.classList.toggle('active', btn.getAttribute('data-lang') === current); });
+  }
+  function setLang(lang) {
+    current = lang === 'hl' ? 'hl' : 'hi';
+    localStorage.setItem(KEY, current);
+    applyDom();
+    listeners.forEach((fn) => fn(current));
+  }
+  window.BACHPANA_I18N = {
+    get lang() { return current; }, t,
+    pick(obj) { return !obj ? '' : (typeof obj === 'string' ? obj : (obj[current] || obj.hi || obj.hl || '')); },
+    setLang, applyDom, onChange(fn) { listeners.add(fn); }
+  };
+})();

@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #fdfbf7;
+  --ink: #132238;
+  --ink-muted: #52637a;
+  --blue-ink: #1b4b9c;
+  --blue-soft: #ecf3fd;
+  --gold: #facc15;
+  --green: #15803d;
+  --red: #dc2626;
+  --border-subtle: rgba(19, 34, 56, 0.09);
+  --shadow-sm: 0 2px 8px rgba(19, 34, 56, 0.05);
+  --shadow-md: 0 12px 30px -10px rgba(19, 34, 56, 0.12);
+  --shadow-lg: 0 22px 44px -14px rgba(19, 34, 56, 0.18);
+  --radius-md: 18px;
+  --font-display: 'Baloo 2', 'Hind', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-body: 'Hind', 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: radial-gradient(circle at 12% 8%, #e8f3ff 0%, #fdfbf7 46%, #fff8eb 100%);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; display: block; }
+button, input, textarea, select { font-family: inherit; font-size: 16px; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--blue-ink); }
+
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 768px) { .container { padding: 0 28px; } }
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 8px; }
+.gap-2 { gap: 14px; }
