@@ -1,0 +1,189 @@
+/* =========================================================
+   Bachpana.in — v5 In-Game Premium Animations (60fps GPU)
+   Supports all 7 games with Spring Physics, 3D Flip & Stamps
+   ========================================================= */
+
+:root {
+  --bp-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bp-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Global Screen Shake */
+@keyframes bpShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-6px, 2px, 0); }
+  30% { transform: translate3d(6px, -2px, 0); }
+  45% { transform: translate3d(-4px, -1px, 0); }
+  60% { transform: translate3d(4px, 1px, 0); }
+  75% { transform: translate3d(-2px, 0, 0); }
+}
+.bp-shake { animation: bpShake 0.45s ease-out both; }
+
+/* Stamp Pop ("पकड़ा गया!", "STOP!", "OUT!") */
+@keyframes bpStamp {
+  0% { opacity: 0; transform: scale(2.4) rotate(-14deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(-6deg); }
+  80% { transform: scale(1.06) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-7deg); }
+}
+.bp-stamp-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.14);
+  animation: bpFadeOut 1.15s ease-out forwards;
+}
+@keyframes bpFadeOut {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.bp-stamp-badge {
+  padding: 16px 32px;
+  border: 6px solid #dc2626;
+  color: #dc2626;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 18px 40px rgba(220, 38, 38, 0.35);
+  animation: bpStamp 0.48s var(--bp-spring) both;
+}
+.bp-stamp-badge.is-win {
+  border-color: #16a34a;
+  color: #16a34a;
+  box-shadow: 0 18px 40px rgba(22, 163, 74, 0.35);
+}
+
+/* Floating "+10" / "SIX!" Score Pop */
+@keyframes bpFloatScore {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+  25% { opacity: 1; transform: translate(-50%, -18px) scale(1.18); }
+  100% { opacity: 0; transform: translate(-50%, -70px) scale(0.95); }
+}
+.bp-float-score {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #f59e0b;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  animation: bpFloatScore 1s var(--bp-smooth) forwards;
+}
+
+/* 1. Raja-Mantri: 3D Chit Shuffle & Flip */
+.bp-chit-scene { perspective: 1000px; }
+@keyframes bpChitShuffle {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-28px) rotate(-12deg) scale(1.06); }
+  50% { transform: translateY(10px) rotate(10deg) scale(0.96); }
+  75% { transform: translateY(-16px) rotate(-6deg) scale(1.04); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+.bp-chit-shuffle { animation: bpChitShuffle 0.85s var(--bp-spring); }
+
+.bp-chit-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--bp-spring);
+}
+.bp-chit-3d.is-flipped { transform: rotateY(180deg); }
+
+/* Real Raja / Role Badge Entrance */
+@keyframes bpRolePop {
+  0% { opacity: 0; transform: scale(0.6) translateY(20px); }
+  65% { opacity: 1; transform: scale(1.08) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.bp-role-reveal {
+  animation: bpRolePop 0.55s var(--bp-spring) both;
+}
+
+/* 2. Naam-Jagah: Slot Wheel & Urgent Timer */
+@keyframes bpSlotTick {
+  0% { transform: translateY(-12px); opacity: 0.4; }
+  50% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0.4; }
+}
+.bp-letter-spin { animation: bpSlotTick 0.12s linear infinite; }
+
+@keyframes bpTimerPulse {
+  0%, 100% { transform: scale(1); color: #dc2626; }
+  50% { transform: scale(1.16); color: #ef4444; }
+}
+.bp-timer-urgent { animation: bpTimerPulse 0.7s ease-in-out infinite; }
+
+/* 3. Kissa: Envelope Slide Reveal */
+@keyframes bpEnvelopeOpen {
+  0% { opacity: 0; transform: translateY(40px) scale(0.88); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bp-envelope-in { animation: bpEnvelopeOpen 0.55s var(--bp-spring) both; }
+
+/* 4. Chidiya Ud: Bounce + Glow Ring */
+@keyframes bpWordZoom {
+  0% { transform: scale(0.55); opacity: 0; }
+  65% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.bp-word-pop { animation: bpWordZoom 0.36s var(--bp-spring) both; }
+
+@keyframes bpRingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+  100% { box-shadow: 0 0 0 28px rgba(22, 163, 74, 0); }
+}
+.bp-correct-ring { animation: bpRingPulse 0.65s ease-out; }
+
+/* 5. Hand Cricket: 3-2-1 Pump */
+@keyframes bpHandPump {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(-8deg); }
+}
+.bp-hand-pump { animation: bpHandPump 0.42s ease-in-out 3; }
+
+/* 6. Botal Ghumao: Momentum Spin & Golden Glow */
+.bp-bottle-spin {
+  transition: transform 3.8s cubic-bezier(0.12, 0.85, 0.22, 1);
+  will-change: transform;
+}
+@keyframes bpGoldGlow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45), 0 0 18px rgba(245, 158, 11, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.2), 0 0 32px rgba(245, 158, 11, 0.7); }
+}
+.bp-selected-glow { animation: bpGoldGlow 1.1s ease-in-out infinite; }
+
+/* 7. Antakshari-Quiz: Music Beat + Buzzer Ripple */
+@keyframes bpBeatPop {
+  0% { transform: scale(0.75) rotate(-3deg); }
+  50% { transform: scale(1.12) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.bp-beat-pop { animation: bpBeatPop 0.45s var(--bp-spring) both; }
+
+/* Confetti Particle */
+@keyframes bpConfettiFall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(720deg); }
+}
+.bp-confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: bpConfettiFall 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .bp-shake, .bp-stamp-badge, .bp-confetti, .bp-chit-shuffle,
+  .bp-hand-pump, .bp-timer-urgent, .bp-selected-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
