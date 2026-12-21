@@ -1,5 +1,5 @@
 /**
- * बचपना.इन — हिंदी (hi) & Hinglish (hl) live language switcher
+ * बचपना.इन — Complete v2 Hindi (hi) & Hinglish (hl) live language switcher
  */
 (function () {
   const KEY = 'bachpana_lang';
@@ -8,8 +8,8 @@
     hi: {
       brand: 'बचपना.इन',
       tagline: 'पुरानी यादें • नए दोस्त • बिना लॉगिन',
-      heroTitle: 'एक रूम कोड, पाँच क्लासिक बचपन वाले खेल!',
-      heroSub: 'बिना अकाउंट बनाए अपना निकनेम डालो, रूम बनाओ या व्हाट्सएप लिंक से जुड़ो — मोबाइल और लैपटॉप दोनों पर लाइव खेलो।',
+      heroTitle: 'एक रूम कोड, सात क्लासिक बचपन वाले खेल!',
+      heroSub: 'बिना अकाउंट बनाए निकनेम डालो, रूम बनाओ या WhatsApp लिंक से जुड़ो — मोबाइल और लैपटॉप दोनों पर लाइव खेलो।',
       yourName: 'अपना निकनेम',
       namePlaceholder: 'जैसे: अमन, प्रिया, रवि...',
       pickAvatar: 'अवतार चुनें',
@@ -17,6 +17,7 @@
       joinRoom: 'जुड़ें',
       roomCodePh: 'रूम कोड',
       roomCodeLabel: 'रूम कोड:',
+      roomAutoHint: 'कोड जिस गेम का होगा, अपने आप वही गेम खुलेगा।',
       copyLink: 'लिंक कॉपी',
       shareWa: 'WhatsApp पर बुलाएँ',
       linkCopied: 'जॉइन लिंक कॉपी हो गया!',
@@ -42,17 +43,11 @@
       invalidName: 'कृपया पहले अपना छोटा निकनेम लिखें।',
       kickedMsg: 'होस्ट ने आपको इस रूम से हटा दिया है।',
       setupTitle: 'लाइव मल्टीप्लेयर जोड़ने का बस एक कदम बाकी है!',
-      setupBody: 'असली मल्टीप्लेयर रूम चलाने के लिए <code>js/config.js</code> में अपना <strong>Supabase Project URL</strong> और <strong>Publishable / anon key</strong> डालें। यह वेबसाइट बिना किसी नक़ली खिलाड़ी के असली लाइव रूम पर ही चलती है।',
-      sdkMissing: 'इंटरनेट या नेटवर्क की वजह से Supabase लाइब्रेरी लोड नहीं हो पाई। पेज रीफ़्रेश करके दोबारा कोशिश करें।',
+      setupBody: 'असली मल्टीप्लेयर रूम चलाने के लिए <code>js/config.js</code> में अपना <strong>Supabase Project URL</strong> और <strong>Publishable / anon key</strong> डालें।',
+      sdkMissing: 'नेटवर्क की वजह से Supabase लाइब्रेरी लोड नहीं हो पाई। पेज रीफ़्रेश करें।',
       playNow: 'रूम बनाकर खेलें →',
       playersRange: '{min}–{max} खिलाड़ी',
-      howToPlayTitle: 'कैसे खेलें?',
       how1Title: '1. गेम चुनें',
-      how1Text: 'ऊपर किसी भी कार्ड पर टैप करके उसका लाइव पेज खोलें।',
-      how2Title: '2. कोड भेजें',
-      how2Text: 'बिन लॉगिन निकनेम लिखकर रूम कोड या WhatsApp लिंक दोस्तों को भेजें।',
-      how3Title: '3. लाइव धमाल',
-      how3Text: 'मोबाइल हो या लैपटॉप — सबकी स्क्रीन रियलटाइम में सिंक होगी!',
       about: 'हमारे बारे में',
       privacy: 'गोपनीयता नीति',
       contact: 'संपर्क करें',
@@ -67,14 +62,31 @@
       rankLabel: 'रैंक',
       playerLabel: 'खिलाड़ी',
       roundLabel: 'राउंड',
-      deviceMobile: 'मोबाइल',
-      deviceDesktop: 'लैपटॉप'
+      faqTitle: 'अक्सर पूछे जाने वाले सवाल (FAQ)',
+      faqQ1: 'क्या खेलने के लिए लॉगिन या ऐप डाउनलोड करना ज़रूरी है?',
+      faqA1: 'नहीं, अपना निकनेम और अवतार चुनकर सीधे रूम कोड या WhatsApp लिंक से जुड़ सकते हैं।',
+      faqQ2: 'क्या यह वेबसाइट पूरी तरह मुफ़्त है?',
+      faqA2: 'हाँ, खेलने के लिए कोई शुल्क नहीं है और फ़्री प्लान की सीमा पर कोई सरप्राइज़ बिल नहीं आता।',
+      faqQ3: 'रूम कोड डालते ही किस गेम में जाएँगे?',
+      faqA3: 'जिस रूम का कोड होगा, सिस्टम अपने आप उसी गेम में भेज देता है।',
+      faqQ4: 'खेल के बीच में इंटरनेट कट जाए या होस्ट निकल जाए तो?',
+      faqA4: 'रीकनेक्ट होने पर आप उसी रूम में लौट सकते हैं, और होस्ट जाने पर अगला खिलाड़ी होस्ट बन जाता है।',
+      customQTitle: 'अपना कस्टम सवाल जोड़ें',
+      customQPh: 'जैसे: स्कूल में सबसे अजीब बहाना किसने मारा था?',
+      customQAdd: 'जोड़ें',
+      customQCount: 'सेव किए गए कस्टम सवाल: {n}',
+      spinLetter: 'अक्षर घुमाएँ',
+      stopSubmit: 'STOP! (सबमिट करें)',
+      buzzerBtn: 'बज़र दबाएँ!',
+      songInputPh: 'अपना गाना लिखें...',
+      givePoint: '+10 पॉइंट दें',
+      nextRound: 'अगला राउंड'
     },
     hl: {
       brand: 'Bachpana.in',
       tagline: 'Purani Yaadein • Naye Dost • Bina Login',
-      heroTitle: 'Ek room code, paanch classic bachpan wale khel!',
-      heroSub: 'Bina account banaye apna nickname daalo, room banao ya WhatsApp link se judo — mobile aur laptop dono par live khelo.',
+      heroTitle: 'Ek room code, saat classic bachpan wale khel!',
+      heroSub: 'Bina account banaye nickname daalo, room banao ya WhatsApp link se judo — mobile aur laptop dono par live khelo.',
       yourName: 'Apna Nickname',
       namePlaceholder: 'Jaise: Aman, Priya, Ravi...',
       pickAvatar: 'Avatar chunein',
@@ -82,6 +94,7 @@
       joinRoom: 'Judein',
       roomCodePh: 'ROOM CODE',
       roomCodeLabel: 'Room Code:',
+      roomAutoHint: 'Code jis game ka hoga, apne aap wahi game khulega.',
       copyLink: 'Link Copy',
       shareWa: 'WhatsApp par bulayein',
       linkCopied: 'Join link copy ho gaya!',
@@ -107,17 +120,11 @@
       invalidName: 'Kripya pehle apna chhota nickname likhein.',
       kickedMsg: 'Host ne aapko is room se hata diya hai.',
       setupTitle: 'Live multiplayer jodne ka bas ek kadam baaki hai!',
-      setupBody: 'Asli multiplayer room chalane ke liye <code>js/config.js</code> mein apna <strong>Supabase Project URL</strong> aur <strong>Publishable / anon key</strong> daalein. Yeh website bina kisi fake player ke asli live room par hi chalti hai.',
-      sdkMissing: 'Internet ya network ki wajah se Supabase library load nahi ho payi. Page refresh karke dobara koshish karein.',
+      setupBody: 'Asli multiplayer room chalane ke liye <code>js/config.js</code> mein apna <strong>Supabase Project URL</strong> aur <strong>Publishable / anon key</strong> daalein.',
+      sdkMissing: 'Network ki wajah se Supabase library load nahi ho payi. Page refresh karein.',
       playNow: 'Room banakar khelein →',
       playersRange: '{min}–{max} khiladi',
-      howToPlayTitle: 'Kaise Khelein?',
       how1Title: '1. Game Chunein',
-      how1Text: 'Upar kisi bhi card par tap karke uska live page kholein.',
-      how2Title: '2. Code Bhejein',
-      how2Text: 'Bina login nickname likhkar room code ya WhatsApp link doston ko bhejein.',
-      how3Title: '3. Live Dhamaal',
-      how3Text: 'Mobile ho ya laptop — sabki screen realtime mein sync hogi!',
       about: 'Hamare Baare Mein',
       privacy: 'Privacy Policy',
       contact: 'Sampark Karein',
@@ -132,8 +139,25 @@
       rankLabel: 'Rank',
       playerLabel: 'Khiladi',
       roundLabel: 'Round',
-      deviceMobile: 'Mobile',
-      deviceDesktop: 'Laptop'
+      faqTitle: 'Aksar Puche Jaane Wale Sawal (FAQ)',
+      faqQ1: 'Kya khelne ke liye login ya app download karna zaroori hai?',
+      faqA1: 'Nahi, apna nickname aur avatar chunkar seedhe room code ya WhatsApp link se jud sakte hain.',
+      faqQ2: 'Kya yeh website poori tarah free hai?',
+      faqA2: 'Haan, khelne ke liye koi shulk nahi hai aur free plan ki seema par koi surprise bill nahi aata.',
+      faqQ3: 'Room code daalte hi kis game mein jayenge?',
+      faqA3: 'Jis room ka code hoga, system apne aap usi game mein bhej deta hai.',
+      faqQ4: 'Khel ke beech mein internet cut jaye ya host nikal jaye to?',
+      faqA4: 'Reconnect hone par aap usi room mein laut sakte hain, aur host jaane par agla khiladi host ban jata hai.',
+      customQTitle: 'Apna Custom Sawal Jodein',
+      customQPh: 'Jaise: School mein sabse ajeeb bahana kisne maara tha?',
+      customQAdd: 'Jodein',
+      customQCount: 'Save kiye gaye custom sawal: {n}',
+      spinLetter: 'Akshar Ghumayein',
+      stopSubmit: 'STOP! (Submit Karein)',
+      buzzerBtn: 'Buzzer Dabayein!',
+      songInputPh: 'Apna gaana likhein...',
+      givePoint: '+10 Points Dein',
+      nextRound: 'Agla Round'
     }
   };
 
@@ -144,7 +168,7 @@
     let str = (DICT[current] && DICT[current][key]) || DICT.hi[key] || key;
     if (vars) {
       Object.keys(vars).forEach((k) => {
-        str = str.replace(new RegExp(`\{${k}\}`, 'g'), vars[k]);
+        str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
       });
     }
     return str;

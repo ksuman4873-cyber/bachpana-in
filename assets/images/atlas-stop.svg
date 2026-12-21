@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+  <rect width="360" height="210" rx="16" fill="#eef4fc"/>
+  <circle cx="180" cy="100" r="68" fill="#fef08a" stroke="#1d4b8f" stroke-width="5"/>
+  <text x="180" y="114" text-anchor="middle" font-family="Poppins,sans-serif" font-size="46" font-weight="700" fill="#1d4b8f">क</text>
+  <rect x="65" y="158" width="230" height="30" rx="15" fill="#1d4b8f"/>
+  <text x="180" y="179" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" font-weight="600" fill="#ffffff">ATLAS-STOP!</text>
+</svg>

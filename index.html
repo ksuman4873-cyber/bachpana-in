@@ -3,20 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>बचपना.इन (Bachpana.in) — 5 देसी मल्टीप्लेयर नॉस्टैल्जिया वेब गेम्स</title>
-  <meta name="description" content="बिना लॉगिन दोस्तों संग रूम कोड से खेलें राजा-मंत्री-चोर-सिपाही, नाम-जगह-जानवर-चीज़, यह किस्सा किसका है?, चिड़िया उड़ और हैंड क्रिकेट — मोबाइल व लैपटॉप दोनों पर लाइव!" />
+  <title>बचपना.इन (Bachpana.in) — 7 देसी मल्टीप्लेयर नॉस्टैल्जिया वेब गेम्स</title>
+  <meta name="description" content="बिना लॉगिन दोस्तों संग रूम कोड से खेलें राजा-मंत्री, नाम-जगह, किस्सा, चिड़िया उड़, हैंड क्रिकेट, एटलस-स्टॉप और अंताक्षरी-क्विज़!" />
   <link rel="canonical" href="https://bachpana.in/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="बचपना.इन — 5 देसी बचपन वाले मल्टीप्लेयर गेम्स" />
-  <meta property="og:description" content="बिना लॉगिन, रूम कोड बनाओ और दोस्तों संग लाइव खेलो! राजा-मंत्री, नाम-जगह, किस्सा, चिड़िया उड़ और हैंड क्रिकेट।" />
-  <meta property="og:image" content="https://bachpana.in/assets/images/og-cover.jpg" />
+  <meta property="og:title" content="बचपना.इन — 7 देसी बचपन वाले मल्टीप्लेयर गेम्स" />
+  <meta property="og:description" content="बिना लॉगिन, रूम कोड बनाओ और दोस्तों संग लाइव खेलो!" />
+  <meta property="og:image" content="https://bachpana.in/assets/images/og-cover.jpg?v=2" />
   <meta property="og:url" content="https://bachpana.in/" />
-  <meta name="theme-color" content="#1e4d8c" />
+  <meta name="theme-color" content="#1d4b8f" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/base.css" />
   <link rel="stylesheet" href="/css/theme.css" />
   <link rel="stylesheet" href="/css/components.css" />
@@ -28,20 +25,21 @@
   <main class="page-wrap container">
     <section class="hero-section anim-fade-up">
       <div class="hero-tag" data-i18n="tagline">पुरानी यादें • नए दोस्त • बिना लॉगिन</div>
-      <h1 class="hero-title" data-i18n="heroTitle">एक रूम कोड, पाँच क्लासिक बचपन वाले खेल!</h1>
-      <p class="hero-sub" data-i18n="heroSub">बिना अकाउंट बनाए अपना निकनेम डालो, रूम बनाओ या व्हाट्सएप लिंक से जुड़ो — मोबाइल और लैपटॉप दोनों पर लाइव खेलो।</p>
-      <div id="home-setup-wrap" style="max-width:780px;margin:0 auto;text-align:left;"></div>
+      <h1 class="hero-title" data-i18n="heroTitle">एक रूम कोड, सात क्लासिक बचपन वाले खेल!</h1>
+      <p class="hero-sub" data-i18n="heroSub">बिना अकाउंट बनाए निकनेम डालो, रूम बनाओ या WhatsApp लिंक से जुड़ो — मोबाइल और लैपटॉप दोनों पर लाइव खेलो।</p>
+      <div id="home-setup-wrap" class="home-setup-wrap"></div>
 
       <div class="room-bar paper-card">
-        <div>
-          <label for="home-room-code" style="font-weight:800;display:block;margin-bottom:6px;" data-i18n="roomCodeLabel">रूम कोड:</label>
+        <div class="room-bar-pane">
+          <label for="home-room-code" class="field-label" data-i18n="roomCodeLabel">रूम कोड:</label>
           <div class="input-group">
-            <input id="home-room-code" class="text-input code-input" maxlength="8" data-i18n-ph="roomCodePh" placeholder="रूम कोड" />
+            <input id="home-room-code" class="text-input code-input" maxlength="8" autocomplete="off" data-i18n-ph="roomCodePh" placeholder="रूम कोड" />
             <button type="button" id="home-join-btn" class="btn btn-yellow" data-i18n="joinRoom">जुड़ें</button>
           </div>
+          <p id="home-join-hint" class="room-hint" data-i18n="roomAutoHint">कोड जिस गेम का होगा, अपने आप वही गेम खुलेगा।</p>
         </div>
-        <div>
-          <label for="home-game-select" style="font-weight:800;display:block;margin-bottom:6px;" data-i18n="how1Title">1. गेम चुनें</label>
+        <div class="room-bar-pane room-bar-divider">
+          <label for="home-game-select" class="field-label" data-i18n="how1Title">1. गेम चुनें</label>
           <div class="input-group">
             <select id="home-game-select" class="select-input"></select>
             <button type="button" id="home-quick-create" class="btn btn-primary" data-i18n="createRoom">नया रूम बनाएँ</button>
@@ -50,27 +48,31 @@
       </div>
     </section>
 
-    <section aria-label="All 5 Nostalgia Games">
+    <section aria-label="All 7 Nostalgia Games">
       <div id="home-games-grid" class="games-grid"></div>
     </section>
 
-    <section class="info-section">
-      <div class="paper-card">
-        <h3 style="margin:0 0 6px;font-family:var(--font-display);color:var(--blue-ink);" data-i18n="how1Title">1. गेम चुनें</h3>
-        <p style="margin:0;color:var(--ink-muted);" data-i18n="how1Text">ऊपर किसी भी कार्ड पर टैप करके उसका लाइव पेज खोलें।</p>
-      </div>
-      <div class="paper-card">
-        <h3 style="margin:0 0 6px;font-family:var(--font-display);color:var(--blue-ink);" data-i18n="how2Title">2. कोड भेजें</h3>
-        <p style="margin:0;color:var(--ink-muted);" data-i18n="how2Text">बिन लॉगिन निकनेम लिखकर रूम कोड या WhatsApp लिंक दोस्तों को भेजें।</p>
-      </div>
-      <div class="paper-card">
-        <h3 style="margin:0 0 6px;font-family:var(--font-display);color:var(--blue-ink);" data-i18n="how3Title">3. लाइव धमाल</h3>
-        <p style="margin:0;color:var(--ink-muted);" data-i18n="how3Text">मोबाइल हो या लैपटॉप — सबकी स्क्रीन रियलटाइम में सिंक होगी!</p>
-      </div>
+    <section class="faq-section paper-card mt-3" aria-label="FAQ">
+      <h2 class="lobby-title" data-i18n="faqTitle">अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+      <details class="faq-item">
+        <summary data-i18n="faqQ1">क्या खेलने के लिए लॉगिन या ऐप डाउनलोड करना ज़रूरी है?</summary>
+        <p data-i18n="faqA1">नहीं, अपना निकनेम और अवतार चुनकर सीधे रूम कोड या WhatsApp लिंक से जुड़ सकते हैं।</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faqQ2">क्या यह वेबसाइट पूरी तरह मुफ़्त है?</summary>
+        <p data-i18n="faqA2">हाँ, खेलने के लिए कोई शुल्क नहीं है और फ़्री प्लान की सीमा पर कोई सरप्राइज़ बिल नहीं आता।</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faqQ3">रूम कोड डालते ही किस गेम में जाएँगे?</summary>
+        <p data-i18n="faqA3">जिस रूम का कोड होगा, सिस्टम अपने आप उसी गेम में भेज देता है।</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faqQ4">खेल के बीच में इंटरनेट कट जाए या होस्ट निकल जाए तो?</summary>
+        <p data-i18n="faqA4">रीकनेक्ट होने पर आप उसी रूम में लौट सकते हैं, और होस्ट जाने पर अगला खिलाड़ी होस्ट बन जाता है।</p>
+      </details>
     </section>
   </main>
 
-  
   <footer class="site-footer container">
     <div class="footer-links">
       <a href="/pages/about.html" data-i18n="about">हमारे बारे में</a>
@@ -80,11 +82,13 @@
     <p data-i18n="footerNote" style="margin:0;">बचपना.इन — दोस्तों और परिवार के साथ पुरानी यादें ताज़ा करने के लिए बनाया गया।</p>
   </footer>
 
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="/js/config.js"></script>
+  <script src="/js/games-registry.js"></script>
   <script src="/js/i18n.js"></script>
   <script src="/js/audio.js"></script>
   <script src="/js/device.js"></script>
+  <script src="/js/room.js"></script>
   <script src="/js/ui.js"></script>
   <script src="/js/home.js"></script>
 </body>
